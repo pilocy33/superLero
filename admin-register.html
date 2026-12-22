@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Регистрация администратора — Рядом</title><link rel="stylesheet" href="shared.css"></head>
+<body class="auth"><main class="auth-card">
+<a class="back" href="index.html">← На главную</a><br>
+<span class="role-tag adm">Для администраторов</span>
+<h1>Доступ администратора</h1><p class="muted small">Для регистрации нужен код доступа, который выдаёт владелец сайта.</p>
+<div class="tabs" id="tabs"><button class="on" data-t="reg" type="button">Регистрация</button><button data-t="log" type="button">Вход</button></div>
+<form id="reg" novalidate>
+<label>Имя и фамилия<input name="name" autocomplete="name"></label>
+<label>Email<input name="email" type="email" autocomplete="email"></label>
+<label>Код доступа администратора<input name="code" type="password" autocomplete="off"></label>
+<label>Пароль (не короче 8 символов)<input name="password" type="password" autocomplete="new-password"></label>
+<label>Повторите пароль<input name="password2" type="password" autocomplete="new-password"></label>
+<p class="err" id="regErr" role="alert"></p>
+<button class="btn" type="submit">Создать аккаунт</button>
+</form>
+<form id="log" hidden novalidate>
+<label>Email<input name="email" type="email" autocomplete="email"></label>
+<label>Пароль<input name="password" type="password" autocomplete="current-password"></label>
+<p class="err" id="logErr" role="alert"></p>
+<button class="btn" type="submit">Войти</button>
+</form>
+<p class="muted small" style="margin:16px 0 0">Вы участник? <a href="register.html">Перейти на страницу участника</a></p>
+</main>
+<script src="db.js"></script>
+<script src="shared.js"></script>
+<script>
+var ROLE="admin",NEXT="admin.html",$=function(i){return document.getElementById(i)};
+var cur=RY.session();if(cur&&cur.role===ROLE)location.replace(NEXT);
+function show(t){document.querySelectorAll("#tabs button").forEach(function(b){b.classList.toggle("on",b.dataset.t===t)});$("reg").hidden=t!=="reg";$("log").hidden=t!=="log"}
+$("tabs").onclick=function(e){var b=e.target.closest("button");if(b)show(b.dataset.t)};
+if(location.hash==="#login")show("log");
+function fail(id,m){$(id).textContent=(m&&m.message)||m}
+$("reg").onsubmit=function(e){e.preventDefault();var f=e.target,v=function(n){return f[n]?f[n].value.trim():""};fail("regErr","");
+ if(v("name").split(/\s+/).length<2)return fail("regErr","Укажите имя и фамилию");
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("email")))return fail("regErr","Введите корректный email");
+ if(f.phone&&!/^\+?[\d\s()\-]{9,18}$/.test(v("phone")))return fail("regErr","Введите корректный телефон");
+ if(f.password.value.length<8)return fail("regErr","Пароль должен быть не короче 8 символов");
+ if(f.password.value!==f.password2.value)return fail("regErr","Пароли не совпадают");
+ RY.register(ROLE,{name:v("name"),email:v("email"),phone:v("phone"),code:v("code"),password:f.password.value}).then(function(){location.href=NEXT}).catch(function(m){fail("regErr",m)})};
+$("log").onsubmit=function(e){e.preventDefault();var f=e.target;fail("logErr","");
+ RY.login(ROLE,f.email.value.trim(),f.password.value).then(function(){location.href=NEXT}).catch(function(m){fail("logErr",m)})};
+</script></body></html>

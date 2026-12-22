@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Админ-панель — Рядом</title><link rel="stylesheet" href="shared.css"></head>
+<body>
+<div class="top"><div class="row"><b>Рядом · Админ-панель</b><a href="index.html">← На сайт</a></div>
+<div class="row"><span id="who"></span><button id="out" type="button">Выйти</button></div></div>
+
+<main class="wrap">
+<nav class="tabs" id="tabs">
+  <button class="on" data-t="mail" type="button">Письма Gmail<span class="badge" id="nNew"></span></button>
+  <button data-t="ev" type="button">Ближайшие события</button>
+  <button data-t="need" type="button">Сборы на вещи</button>
+  <button data-t="db" type="button">База данных</button>
+</nav>
+
+<section id="t-mail">
+  <div class="notice">Здесь собираются обращения, отправленные с сайта через Gmail (с этого браузера). Ответ открывается в Gmail уже оформленным. Письма, пришедшие другими путями, можно добавить вручную.</div>
+  <div class="panel">
+    <div class="bar-tools">
+      <select id="fSt" aria-label="Статус"><option value="">Все статусы</option><option value="new">Новые</option><option value="work">В работе</option><option value="done">Закрытые</option></select>
+      <input id="fQ" type="search" placeholder="Поиск по теме, имени, тексту">
+      <a class="btn sm" target="_blank" rel="noopener" href="https://mail.google.com/mail/u/0/#inbox">Открыть входящие Gmail</a>
+      <a class="btn sm ghost" target="_blank" rel="noopener" href="https://mail.google.com/mail/u/0/#search/subject%3ARYD">Найти «RYD» в Gmail</a>
+      <button class="btn sm ghost" id="manBtn" type="button">+ Добавить письмо</button>
+    </div>
+    <form id="manForm" hidden novalidate>
+      <div class="grid2"><label>Имя отправителя<input name="name" required></label><label>Email отправителя<input name="email" type="email"></label></div>
+      <label>Тема письма<input name="subject" required></label>
+      <label>Текст письма<textarea name="text" required></textarea></label>
+      <button class="btn sm" type="submit">Сохранить письмо</button>
+    </form>
+    <div class="mail-cols"><nav class="folders" id="folders" aria-label="Папки"></nav><div id="tickets"></div></div>
+  </div>
+</section>
+
+<section id="t-ev" hidden>
+  <div class="panel"><h3>Событие</h3>
+    <form id="evForm">
+      <div class="grid2"><label>Дата и время<input name="date" required placeholder="12 дек · 11:00"></label><label>Город<input name="city" required list="cities" placeholder="Алматы"></label></div>
+      <datalist id="cities"><option>Алматы</option><option>Астана</option><option>Шымкент</option><option>Караганда</option></datalist>
+      <label>Название<input name="title" required></label>
+      <label>Описание<textarea name="desc"></textarea></label>
+      <label>Свободных мест<input name="spots" type="number" min="0" value="10"></label>
+      <div class="acts"><button class="btn sm" type="submit">Добавить событие</button><button class="btn sm ghost" type="reset">Отмена</button></div>
+    </form>
+  </div>
+  <div class="panel"><h3>Список событий</h3><div id="evList"></div></div>
+</section>
+
+<section id="t-db" hidden>
+  <div class="notice">Аккаунты хранятся в файле <b>db.js</b>. Новые регистрации сохраняются в этом браузере; чтобы они появились на всех устройствах, нажмите «Скачать db.js» и замените файл на сервере.</div>
+  <div class="panel"><div class="bar-tools"><h3 style="margin:0;flex:1">Администраторы</h3><button class="btn sm" id="dbExport" type="button">Скачать db.js</button></div><div class="tbl-wrap" id="dbAdmins"></div></div>
+  <div class="panel"><h3>Пользователи</h3><div class="tbl-wrap" id="dbUsers"></div></div>
+</section>
+<section id="t-need" hidden>
+  <div class="panel"><h3>Сбор на вещь</h3>
+    <form id="needForm">
+      <label>Название вещи<input name="title" required></label>
+      <div class="grid2"><label>Категория<input name="cat" required placeholder="Животным"></label>
+      <label>Иконка<select name="ico"><option value="i-bed">Лежанка</option><option value="i-bowl">Миска / корм</option><option value="i-basket">Корзина / продукты</option><option value="i-bandage">Аптечка</option><option value="i-glove">Перчатки / инвентарь</option><option value="i-heart">Сердце</option><option value="i-paw">Лапа</option><option value="i-tree">Дерево</option><option value="i-food">Еда</option><option value="i-aid">Первая помощь</option></select></label></div>
+      <label>Описание<textarea name="desc"></textarea></label>
+      <div class="grid2"><label>Нужно собрать, ₸<input name="goal" type="number" min="1" required></label><label>Уже собрано, ₸<input name="raised" type="number" min="0" value="0"></label></div>
+      <div class="acts"><button class="btn sm" type="submit">Добавить сбор</button><button class="btn sm ghost" type="reset">Отмена</button></div>
+    </form>
+  </div>
+  <div class="panel"><h3>Активные сборы</h3><div id="needList"></div></div>
+</section>
+</main>
+
+<script src="db.js"></script>
+<script src="shared.js"></script>
+<script>
+(function(){
+var S=RY.session();
+if(!S||S.role!=="admin"){location.replace("admin-register.html#login");return}
+var $=function(i){return document.getElementById(i)},esc=RY.esc;
+$("who").textContent=S.name+" · "+S.email;
+$("out").onclick=function(){RY.logout();location.href="index.html"};
+function num(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g," ")}
+
+/* вкладки */
+$("tabs").onclick=function(e){var b=e.target.closest("button[data-t]");if(!b)return;
+  document.querySelectorAll("#tabs button").forEach(function(x){x.classList.toggle("on",x===b)});
+  ["mail","ev","need","db"].forEach(function(t){$("t-"+t).hidden=t!==b.dataset.t})};
+
+/* ---- письма ---- */
+var curF="",ST={"new":"Новое",work:"В работе",done:"Закрыто"},opened={};
+function tickets(){return RY.tickets()}
+function drawMail(){
+  var all=tickets(),st=$("fSt").value,q=$("fQ").value.trim().toLowerCase();
+  $("nNew").textContent=all.filter(function(t){return t.status==="new"}).length||"";
+  $("folders").innerHTML=[""].concat(RY.FOLDERS).map(function(f){var c=all.filter(function(t){return!f||RY.folder(t)===f}),n=c.filter(function(t){return t.status==="new"}).length;
+    return'<button type="button" data-f="'+esc(f)+'" class="'+(f===curF?"on":"")+'"><span>'+(f||"Все письма")+'</span><span class="n">'+(n?n+" нов. / ":"")+c.length+'</span></button>'}).join("");
+  var list=all.filter(function(t){return(!curF||RY.folder(t)===curF)&&(!st||t.status===st)&&(!q||JSON.stringify(t).toLowerCase().indexOf(q)>-1)});
+  $("tickets").innerHTML=list.length?list.map(function(t){
+    var secs=t.sections.map(function(s){return"<h4>"+esc(s[0])+"</h4><dl>"+s[1].map(function(r){return"<dt>"+esc(r[0])+"</dt><dd>"+esc(r[1])+"</dd>"}).join("")+"</dl>"}).join("");
+    return'<details class="tk" data-no="'+esc(t.no)+'"'+(opened[t.no]?" open":"")+'><summary><span class="st st-'+t.status+'">'+ST[t.status]+'</span><b>'+esc(t.subject)+'</b><small>'+esc(t.when)+'</small></summary><div class="tkb">'+secs+"<h4>Папка</h4><p>"+esc(RY.folder(t))+"</p>"+(t.note?"<h4>Комментарий</h4><p>"+esc(t.note)+"</p>":"")
+      +'<h4>Ответ заявителю</h4><label>Текст ответа<textarea data-reply placeholder="Напишите ответ — он попадёт в оформленное письмо Gmail"></textarea></label>'
+      +'<div class="acts"><button class="btn sm" data-act="reply" type="button">Ответить в Gmail</button><select data-act="status" style="width:auto"><option value="new"'+(t.status==="new"?" selected":"")+'>Новое</option><option value="work"'+(t.status==="work"?" selected":"")+'>В работе</option><option value="done"'+(t.status==="done"?" selected":"")+'>Закрыто</option></select><button class="btn sm danger" data-act="del" type="button">Удалить</button></div>'
+      +(RY.ticketEmail(t)?"":'<p class="small muted">Email заявителя не указан — адрес получателя введите в Gmail вручную.</p>')+'</div></details>'}).join("")
+    :'<p class="empty">Обращений нет. Новые появятся здесь после отправки заявок с сайта.</p>';
+}
+function upd(no,fn){var a=tickets();a.forEach(function(t){if(t.no===no)fn(t)});RY.save("tickets",a);drawMail()}
+$("tickets").addEventListener("toggle",function(e){opened[e.target.dataset.no]=e.target.open},true);
+$("tickets").addEventListener("click",function(e){
+  var b=e.target.closest("button[data-act]");if(!b)return;
+  var d=b.closest("details"),no=d.dataset.no,t=tickets().filter(function(x){return x.no===no})[0];
+  if(b.dataset.act==="reply"){
+    window.open(RY.reply(t,d.querySelector("[data-reply]").value.trim()),"_blank","noopener,noreferrer");
+    if(t.status==="new")upd(no,function(x){x.status="work"});
+  }else if(b.dataset.act==="del"&&confirm("Удалить обращение "+no+"?")){
+    RY.save("tickets",tickets().filter(function(x){return x.no!==no}));drawMail()}
+});
+$("tickets").addEventListener("change",function(e){
+  var s=e.target.closest("select[data-act=status]");if(s)upd(s.closest("details").dataset.no,function(t){t.status=s.value})});
+$("folders").onclick=function(e){var b=e.target.closest("button[data-f]");if(b){curF=b.dataset.f;drawMail()}};
+$("fSt").onchange=drawMail;$("fQ").oninput=drawMail;
+$("manBtn").onclick=function(){$("manForm").hidden=!$("manForm").hidden};
+$("manForm").onsubmit=function(e){
+  e.preventDefault();var f=e.target,d=new Date(),a=tickets();
+  var no="RYD-M"+String(d.getTime()).slice(-6);
+  a.unshift({no:no,type:"Входящее письмо (добавлено вручную)",subject:f.subject.value.trim(),to:"",name:f.name.value.trim(),sections:[["Отправитель",[["Имя",f.name.value.trim()],["Email",f.email.value.trim()]]]],note:f.text.value.trim(),status:"new",created:d.getTime(),when:RY.stamp(d)});
+  RY.save("tickets",a);f.reset();f.hidden=true;drawMail()};
+
+/* ---- общий CRUD для событий и сборов ---- */
+function crud(key,formId,listId,row,addLabel){
+  var form=$(formId),list=$(listId),data=RY.get(key),edit=-1,btn=form.querySelector("[type=submit]");
+  function draw(){list.innerHTML=data.length?data.map(function(x,i){
+    return'<div class="item"><div>'+row(x)+'</div><div class="acts"><button class="btn sm ghost" data-e="'+i+'" type="button">Изменить</button><button class="btn sm danger" data-d="'+i+'" type="button">Удалить</button></div></div>'}).join(""):'<p class="empty">Пока пусто — добавьте первую запись выше.</p>'}
+  function done(){edit=-1;btn.textContent=addLabel}
+  list.onclick=function(e){var b=e.target.closest("button");if(!b)return;
+    if(b.dataset.e!==undefined){edit=+b.dataset.e;Array.prototype.forEach.call(form.elements,function(el){if(el.name)el.value=data[edit][el.name]});btn.textContent="Сохранить изменения";form.scrollIntoView({behavior:"smooth",block:"center"})}
+    else if(b.dataset.d!==undefined&&confirm("Удалить запись?")){data.splice(+b.dataset.d,1);RY.save(key,data);done();draw()}};
+  form.onreset=function(){setTimeout(done,0)};
+  form.onsubmit=function(e){e.preventDefault();var o={};
+    Array.prototype.forEach.call(form.elements,function(el){if(el.name)o[el.name]=el.type==="number"?Math.max(0,+el.value||0):el.value.trim()});
+    if(edit>=0)o=Object.assign({},data[edit],o);
+    else if(key==="events")o.id=data.reduce(function(m,x){return Math.max(m,x.id)},-1)+1;
+    data[edit>=0?edit:data.length]=o;RY.save(key,data);form.reset();draw()};
+  draw();
+}
+crud("events","evForm","evList",function(x){return"<b>"+esc(x.title)+"</b><small>"+esc(x.date)+" · "+esc(x.city)+" · мест: "+x.spots+"</small>"},"Добавить событие");
+crud("needs","needForm","needList",function(x){var p=Math.min(100,Math.round(x.raised/Math.max(1,x.goal)*100));return"<b>"+esc(x.title)+"</b><small>"+esc(x.cat)+" · "+num(x.raised)+" из "+num(x.goal)+" ₸ ("+p+"%)</small><div class=\"meter\"><i style=\"width:"+p+"%\"></i></div>"},"Добавить сбор");
+
+function drawDb(){
+  function tb(t,el){var a=DB.all(t);$(el).innerHTML=a.length?'<table class="tbl"><tr><th>Имя</th><th>Email</th><th>Телефон</th><th>Дата</th><th></th></tr>'+a.map(function(u){
+    return"<tr><td>"+esc(u.name)+"</td><td>"+esc(u.email)+"</td><td>"+esc(u.phone||"—")+"</td><td>"+RY.stamp(new Date(u.created||0)).split(",")[0]+'</td><td>'+(u.email===S.email&&t==="admins"?"вы":'<button class="btn sm danger" data-t="'+t+'" data-em="'+esc(u.email)+'" type="button">Удалить</button>')+"</td></tr>"}).join("")+"</table>":'<p class="empty">Записей пока нет.</p>'}
+  tb("admins","dbAdmins");tb("users","dbUsers")}
+$("t-db").onclick=function(e){var b=e.target.closest("button[data-em]");if(b&&confirm("Удалить аккаунт "+b.dataset.em+"?")){DB.remove(b.dataset.t,b.dataset.em);drawDb()}};
+$("dbExport").onclick=function(){
+  fetch("db.js").then(function(r){return r.text()}).catch(function(){return null}).then(function(src){
+    if(!src){alert("Не удалось прочитать db.js — откройте панель через сервер (не file://) или скопируйте записи вручную.");return}
+    var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([DB.exportJs(src)],{type:"text/javascript"}));a.download="db.js";a.click()})};
+drawDb();drawMail();
+})();
+</script>
+</body></html>

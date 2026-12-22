@@ -1,0 +1,2112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Рядом — самостоятельная платформа волонтёров и добрых дел. Помогайте, обучайтесь и поддерживайте сборы.">
+<title>Рядом — волонтёрство и помощь</title>
+<style>
+:root{color-scheme:light;--bg:#fff;--soft:#eef6fd;--soft2:#e1effb;--line:#d9e8f6;--text:#14263a;--muted:#587089;--accent:#2d82c9;--accent-d:#1f66a3;--err:#c0392b;--ok:#1b8a5a;--sh:0 6px 22px rgba(30,90,160,.09)}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Georgia,"Times New Roman",serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom,0px)}
+body.lock{overflow:hidden}
+h1,h2,h3,h4,button,input,select,textarea,label,nav,.sans{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit}img{max-width:100%}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+main,footer{position:relative;z-index:1}
+/* svg icons */
+.ico-svg{width:18px;height:18px;flex:none;display:inline-block;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ico-svg.fill{fill:currentColor;stroke:none}
+.logo-mark{width:32px;height:32px;flex:none;display:inline-block;vertical-align:middle}
+.logo-img{width:34px;height:34px;object-fit:contain;border-radius:8px;flex:none;display:none}
+.logo-img.on{display:inline-block}
+.logo-mark.off{display:none}
+.icon-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--text);cursor:pointer;display:grid;place-items:center;padding:0;flex:none}
+.icon-btn:hover{background:var(--soft);border-color:var(--accent)}
+.icon-btn.rst{width:auto;border-radius:999px;padding:0 10px;font:600 12px system-ui,sans-serif;color:var(--muted)}
+.blob-art{width:92px;height:92px;stroke:var(--accent-d);stroke-width:1.75;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ph-art{width:54px;height:54px;stroke:var(--accent-d);stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.need-ico .ico-svg{width:24px;height:24px;color:var(--accent-d)}
+/* leaves */
+#leaves{position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none}
+#leaves i{position:absolute;top:0;background-size:contain;background-repeat:no-repeat;animation:fall linear infinite,sway ease-in-out infinite}
+@keyframes fall{from{translate:0 -12vh}to{translate:0 112vh}}
+@keyframes sway{0%,100%{transform:translateX(-34px) rotate(-35deg)}50%{transform:translateX(34px) rotate(40deg)}}
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+nav{display:flex;justify-content:space-between;align-items:center;height:62px;gap:10px}
+.logo{display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:21px;text-decoration:none;letter-spacing:-.02em;flex:none}.logo span{color:var(--accent)}
+nav ul{display:flex;gap:14px;list-style:none;margin:0 auto 0 18px;padding:0;font-size:13.5px}
+nav ul a{text-decoration:none;color:var(--muted);white-space:nowrap}nav ul a:hover{color:var(--accent)}
+.nav-r{display:flex;align-items:center;gap:7px}
+.m-only,.burger{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:12px 24px;font-size:15px;font-weight:600;cursor:pointer;text-decoration:none;text-align:center;min-height:44px;transition:background .15s,transform .1s}
+.btn:hover{background:var(--accent-d)}
+.btn.sm{padding:8px 16px;font-size:13.5px;min-height:38px}
+.btn.ghost{background:#fff;color:var(--text);border:1px solid var(--line)}.btn.ghost:hover{background:var(--soft)}
+.btn.warm{background:#e67e22;color:#fff}.btn.warm:hover{background:#cf6d17}
+.btn.green{background:var(--ok);color:#fff}.btn.green:hover{background:#146c46}
+.bell-btn{position:relative;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--text);cursor:pointer;display:grid;place-items:center}
+.bell-btn:hover{background:var(--soft)}
+.bell-dot{position:absolute;top:6px;right:7px;width:9px;height:9px;border-radius:50%;background:#e74c3c;border:2px solid #fff}
+/* hero */
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:42px;align-items:center;padding:56px 0 44px}
+h1{font-size:clamp(30px,4.6vw,50px);line-height:1.12;margin:0 0 16px;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--accent)}
+.lead{font-size:17.5px;color:var(--muted);max-width:34em;margin:0 0 24px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.hero-sub-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.blob{position:relative;aspect-ratio:1;width:100%;max-width:410px;justify-self:center;border-radius:46% 54% 60% 40%/50% 42% 58% 50%;background:linear-gradient(140deg,#dcedfc,#a9d3f3);display:grid;place-items:center}
+.blob img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.blob::before{content:"";position:absolute;inset:-14px;border:2px dashed var(--accent);opacity:.35;border-radius:inherit;animation:spin 50s linear infinite;pointer-events:none}
+.badge{position:absolute;right:-4px;bottom:8%;width:68px;height:68px;border-radius:50%;background:#fff;color:#e04f5f;display:grid;place-items:center;box-shadow:var(--sh);z-index:2}
+.badge .ico-svg{width:30px;height:30px}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* sections */
+section{padding:52px 0}
+h2{font-size:clamp(25px,3.4vw,34px);margin:0 0 10px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 28px;max-width:44em}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center}
+.stat b{display:block;font:700 28px system-ui,sans-serif;color:var(--accent)}.stat span{color:var(--muted);font-size:13.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,245px),1fr));gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--sh);transition:transform .15s,border-color .15s}
+@media(hover:hover){.card:hover{transform:translateY(-3px);border-color:var(--accent)}}
+.ph{position:relative;height:160px;background:linear-gradient(140deg,var(--soft2),#bddcf5);display:grid;place-items:center}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{margin:0;font-size:18px}.card p{margin:0;color:var(--muted);font-size:14.5px;flex:1}
+.card button{align-self:flex-start;margin-top:8px;background:none;border:0;color:var(--accent);font-weight:600;font-size:14.5px;cursor:pointer;padding:8px 0;min-height:40px}
+
+/* Календарь событий и смен */
+.ev-filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.ev-chip{background:#fff;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:7px 15px;font:600 13.5px system-ui,sans-serif;cursor:pointer;min-height:36px}
+.ev-chip:hover{border-color:var(--accent);color:var(--text)}
+.ev-chip.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.ev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+.ev-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:10px}
+.ev-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-family:system-ui,sans-serif}
+.ev-date{background:var(--soft);color:var(--accent-d);font-weight:700;font-size:12.5px;padding:4px 10px;border-radius:999px;display:inline-flex;align-items:center;gap:5px}
+.ev-spots{font-size:12.5px;font-weight:700;color:var(--ok);background:#e6f6ee;padding:4px 10px;border-radius:999px}
+.ev-spots.low{color:#b04100;background:#fff4e5}
+.ev-spots.full{color:var(--muted);background:var(--soft)}
+.ev-card h3{margin:0;font-size:18px}
+.ev-meta{display:flex;flex-wrap:wrap;gap:12px;font:13.5px system-ui,sans-serif;color:var(--muted)}
+.ev-meta span{display:inline-flex;align-items:center;gap:5px}
+.ev-desc{margin:0;color:var(--muted);font-size:14.5px;flex:1}
+
+/* Чек-лист новичка */
+#checklist{background:linear-gradient(180deg,var(--soft),#fff);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.chk-card{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:26px;box-shadow:var(--sh);display:grid;gap:20px}
+.chk-head-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;font-family:system-ui,sans-serif}
+.chk-counter{font-weight:700;font-size:14px;color:var(--accent-d);background:var(--soft);padding:6px 14px;border-radius:999px}
+.chk-prog{height:10px;background:var(--soft2);border-radius:999px;overflow:hidden}
+.chk-prog-fill{height:100%;background:linear-gradient(90deg,var(--ok),#34b87d);border-radius:999px;transition:width .3s ease}
+.chk-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.chk-box{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:10px;align-content:start}
+.chk-box h3{margin:0 0 2px;font-size:17px;display:flex;align-items:center;gap:7px}
+.chk-item{display:flex;align-items:flex-start;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 13px;cursor:pointer;font-family:system-ui,sans-serif;font-size:14px;line-height:1.45;transition:border-color .15s,background .15s}
+.chk-item:hover{border-color:var(--accent)}
+.chk-item input{width:19px;height:19px;margin:1px 0 0;accent-color:var(--ok);flex:none;cursor:pointer}
+.chk-item.done-txt span{text-decoration:line-through;color:var(--muted)}
+.chk-rules{margin:0;padding-left:18px;color:var(--muted);font-size:14.5px;display:grid;gap:7px}
+.chk-coord{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:8px;margin-top:4px;font-family:system-ui,sans-serif;font-size:13.5px}
+.chk-coord b{color:var(--text)}
+.chk-coord-links{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+
+/* Куда идут пожертвования */
+#donations{background:linear-gradient(180deg,var(--soft),#fff);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.don-overview{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--sh);margin-bottom:24px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px}
+.don-overview-text{max-width:640px}
+.don-overview-text h3{margin:0 0 6px;font-size:20px}
+.don-overview-text p{margin:0;color:var(--muted);font-size:15px}
+.don-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:18px}
+.don-card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--sh);display:flex;flex-direction:column}
+.don-card .ph{height:165px}
+.don-card .cb{padding:18px}
+.don-tag{display:inline-block;background:var(--soft);color:var(--accent-d);font:600 12px system-ui,sans-serif;padding:3px 10px;border-radius:999px;margin-bottom:6px;align-self:flex-start}
+
+/* Сборы на конкретные вещи */
+.needs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
+.need-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:12px}
+.need-top{display:flex;align-items:center;gap:12px}
+.need-ico{width:48px;height:48px;border-radius:14px;background:var(--soft);display:grid;place-items:center;flex:none}
+.need-top h3{margin:0;font-size:17px}
+.need-top small{color:var(--muted);font-family:system-ui;font-size:13px}
+.need-desc{margin:0;color:var(--muted);font-size:14.5px;flex:1}
+.prog-wrap{display:grid;gap:6px;font-family:system-ui,sans-serif}
+.prog-bar{height:10px;background:var(--soft2);border-radius:999px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--accent),#4aa3ec);border-radius:999px;transition:width .35s ease}
+.prog-nums{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.prog-nums b{color:var(--text)}
+
+/* How */
+#how{background:linear-gradient(var(--soft),#fff);border-top:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
+.step{padding:22px;border-left:3px solid var(--accent);background:#fff;border-radius:0 14px 14px 0;box-shadow:var(--sh)}
+.step::before{counter-increment:s;content:counter(s);font:700 14px system-ui;color:var(--accent)}
+.step h3{margin:4px 0 6px;font-size:17px}.step p{margin:0;color:var(--muted);font-size:15px}
+
+/* Несовершеннолетним */
+.under18-card{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:26px;box-shadow:var(--sh);display:grid;gap:18px}
+.resp-banner{background:#fff4e5;border:2px solid #e67e22;border-left:6px solid #d35400;border-radius:14px;padding:16px 18px;color:#5c2b06;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:14.5px;line-height:1.5;display:flex;gap:12px;align-items:flex-start}
+.resp-banner .ico-svg{width:24px;height:24px;color:#d35400;margin-top:2px}
+.resp-banner b{display:block;color:#9c3d00;font-size:15.5px;margin-bottom:4px}
+.u18-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.u18-box{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:18px}
+.u18-box h4{margin:0 0 8px;font:700 16px system-ui,sans-serif;color:var(--text)}
+.u18-box ul{margin:0;padding-left:18px;color:var(--muted);font-size:15px}
+.u18-box li{margin:4px 0}
+.u18-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+
+/* Карта филиалов */
+.map-layout{display:grid;grid-template-columns:1fr 1.35fr;gap:20px;align-items:stretch}
+.branch-list{display:grid;gap:10px}
+.branch-btn{text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;cursor:pointer;transition:border-color .15s,background .15s;display:grid;gap:4px}
+.branch-btn:hover{border-color:var(--accent);background:var(--soft)}
+.branch-btn.active{border-color:var(--accent);background:var(--soft);box-shadow:var(--sh)}
+.branch-btn strong{font:700 16px system-ui,sans-serif;color:var(--text);display:flex;align-items:center;gap:6px}
+.branch-btn span{font-size:14px;color:var(--muted)}
+.branch-btn small{font:600 13px system-ui,sans-serif;color:var(--accent);display:flex;align-items:center;gap:5px}
+.map-box{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--sh);display:flex;flex-direction:column;min-height:360px}
+.map-frame{width:100%;flex:1;border:0;min-height:280px}
+.map-bar{padding:14px 18px;background:var(--soft);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;font-size:14px}
+
+/* Сообщество и уведомления */
+.comm-banner{background:linear-gradient(135deg,#14263a,#24496e);color:#fff;border-radius:22px;padding:30px;display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:center;box-shadow:var(--sh)}
+.comm-banner h3{margin:0 0 8px;font-size:24px}
+.comm-banner p{margin:0;color:#c9d8e8;font-size:15.5px}
+.comm-form{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:18px;display:grid;gap:10px}
+.comm-form input,.comm-form select{background:#fff;color:var(--text);border:0;border-radius:10px;padding:11px 13px;font-size:15px;min-height:44px;width:100%}
+.comm-msg{font-size:13.5px;color:#8ef0c2;font-family:system-ui,sans-serif}
+
+/* Contacts */
+.contacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+.cc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:8px}
+.cc h3{margin:0 0 4px;font-size:17px}
+.cc a{display:inline-flex;align-items:center;gap:7px;text-decoration:none;color:var(--accent);font:600 15.5px system-ui,sans-serif;padding:4px 0;word-break:break-word}
+.cc a:hover{color:var(--accent-d)}
+.cc span{color:var(--muted);font-size:14px}
+
+footer{background:var(--soft);border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:14px;text-align:center}
+/* dialog */
+dialog{border:0;border-radius:20px;padding:0;width:calc(100% - 28px);max-width:560px;max-height:calc(100dvh - 24px);overflow-y:auto;background:#fff;color:var(--text)}
+dialog::backdrop{background:rgba(15,35,60,.5)}
+.mh{padding:22px 26px 6px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.mh h3{margin:0;font-size:21px;display:flex;align-items:center;gap:8px}.mh small{color:var(--muted);font-family:system-ui}
+.x{background:none;border:0;font-size:28px;line-height:1;cursor:pointer;color:var(--muted);width:44px;height:44px}
+form.dlg-form{padding:10px 26px 26px;display:grid;gap:14px}
+label{font-size:14px;font-weight:600;display:grid;gap:5px}
+input:not([type=checkbox]):not([type=file]),textarea,select.fld{font-size:16px;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--text);width:100%;min-height:46px}
+textarea{min-height:84px;resize:vertical}
+input:focus-visible,textarea:focus-visible,select:focus-visible,.btn:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.err{color:var(--err);font-size:13px;font-weight:500}
+.err:empty{display:none}
+input[aria-invalid=true],textarea[aria-invalid=true]{border-color:var(--err)}
+.minor{display:none;gap:12px;background:#fffaf3;border:1.5px solid #e67e22;border-radius:14px;padding:16px}
+.minor.on{display:grid}.minor>p{margin:0;font-size:14px;color:var(--text);font-weight:400}
+.chk{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:var(--muted)}
+.chk input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--accent);flex:none}
+.chk .err{flex-basis:100%}
+.done{display:none;padding:26px 26px 28px;text-align:center}
+.done .big{width:54px;height:54px;margin:0 auto 6px;border-radius:50%;background:#e6f6ee;color:var(--ok);display:grid;place-items:center}
+.done .big .ico-svg{width:30px;height:30px}
+.done h3{margin:8px 0}.done p{color:var(--muted);margin:0 0 12px}
+
+/* Имитация оплаты картой */
+.preset-row{display:flex;flex-wrap:wrap;gap:8px}
+.preset-btn{background:var(--soft);color:var(--accent-d);border:1px solid var(--line);border-radius:999px;padding:6px 13px;font:600 13px system-ui,sans-serif;cursor:pointer;min-height:34px}
+.preset-btn:hover,.preset-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.card-box{background:linear-gradient(145deg,#f4f9fe,#e7f2fc);border:1.5px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:12px}
+.card-box-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font:700 13.5px system-ui,sans-serif;color:var(--text)}
+.card-box-top>span:first-child{display:flex;align-items:center;gap:7px}
+.brand-pill{background:#14263a;color:#fff;font:700 11px system-ui,sans-serif;letter-spacing:.06em;padding:4px 9px;border-radius:6px}
+.card-sub-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pay-proc{display:none;padding:40px 26px;text-align:center}
+.pay-proc.on{display:block}
+.spinner{width:42px;height:42px;border:4px solid var(--soft2);border-top-color:var(--accent);border-radius:50%;margin:0 auto 14px;animation:spin .8s linear infinite}
+
+/* Полноценный чек */
+.receipt{background:#fcfdff;border:1.5px dashed #8cb5dc;border-radius:16px;padding:18px;text-align:left;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin-top:12px}
+.rec-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding-bottom:12px;border-bottom:1px dashed #c8dff4}
+.rec-head strong{display:block;font-size:15px;letter-spacing:.02em;color:var(--text)}
+.rec-head small{color:var(--muted);font-size:12px}
+.rec-badge{background:#e6f6ee;color:var(--ok);font-weight:700;font-size:11.5px;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.rec-rows{display:grid;gap:7px;padding:12px 0;border-bottom:1px dashed #c8dff4;font-size:13.5px}
+.rec-row{display:flex;justify-content:space-between;gap:12px}
+.rec-row span{color:var(--muted)}
+.rec-row b{color:var(--text);text-align:right;font-weight:600}
+.rec-total{display:flex;justify-content:space-between;align-items:baseline;padding-top:12px;font-size:16px}
+.rec-total b{font-size:20px;color:var(--accent-d)}
+.rec-note{margin-top:10px;font-size:11.5px;color:var(--muted);line-height:1.4}
+
+/* file attach */
+.file-box{border:1.5px dashed var(--accent);border-radius:12px;padding:12px 14px;background:var(--soft);display:grid;gap:8px;cursor:pointer;transition:background .15s}
+.file-box:hover{background:var(--soft2)}
+.file-box.req{border-color:#d35400;background:#fff}
+.file-box.req:hover{background:#fff3e0}
+.file-box.invalid{border-color:var(--err);background:#fdf2f2}
+.file-box input[type=file]{display:none}
+.file-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;color:var(--accent-d);font-weight:600}
+.file-top>span:first-child{display:flex;align-items:center;gap:7px}
+.file-box.req .file-top{color:#b04100}
+.file-hint{font-size:12px;color:var(--muted);font-weight:400}
+.file-list{display:grid;gap:6px}
+.file-item{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13px;font-weight:400;color:var(--text)}
+.file-item span{display:flex;align-items:center;gap:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file-item button{background:none;border:0;color:var(--err);cursor:pointer;font-size:16px;padding:0 4px;line-height:1}
+.gmail-info{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--muted);font-weight:400}
+.gmail-info b{color:var(--text)}
+.warn-attach{background:#fff8e6;border:1px solid #f0d58c;color:#6e5208;border-radius:10px;padding:10px 12px;font-size:13px;margin:12px 0;text-align:left}
+.tpl-mini{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#b04100;text-decoration:underline;background:none;border:0;padding:0;cursor:pointer;text-align:left;font-weight:600}
+/* whatsapp link */
+.wa-link{display:inline-flex;align-items:center;gap:6px;color:#128c7e!important;font-weight:600}
+.wa-link:hover{color:#075e54!important;text-decoration:underline}
+.ft .wa-link{color:#7ee8b7!important}
+.ft .wa-link:hover{color:#fff!important}
+
+/* ИИ-помощник (чат-виджет) */
+.ai-fab{position:fixed;right:20px;bottom:20px;z-index:40;background:linear-gradient(135deg,var(--accent),#185a94);color:#fff;border:0;border-radius:999px;padding:12px 20px;font:700 14.5px system-ui,sans-serif;box-shadow:0 10px 28px rgba(20,60,110,.28);cursor:pointer;display:flex;align-items:center;gap:8px;transition:transform .15s}
+.ai-fab:hover{transform:translateY(-2px)}
+.ai-win{position:fixed;right:20px;bottom:78px;z-index:45;width:min(390px,calc(100vw - 28px));max-height:74dvh;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 46px rgba(15,35,60,.24);display:none;flex-direction:column;overflow:hidden}
+.ai-win.open{display:flex}
+.ai-head{background:linear-gradient(135deg,#14263a,#24496e);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ai-head strong{display:flex;align-items:center;gap:6px;font-size:15px}
+.ai-head small{color:#b9cde2;font-size:12px;font-family:system-ui}
+.ai-close{background:none;border:0;color:#fff;font-size:24px;cursor:pointer;line-height:1;padding:2px 6px}
+.ai-body{padding:14px;overflow-y:auto;display:grid;gap:10px;background:#f7fbff;flex:1;min-height:220px}
+.ai-msg{padding:10px 13px;border-radius:14px;font:14px/1.45 system-ui,sans-serif;max-width:88%;word-wrap:break-word}
+.ai-msg.bot{background:#fff;border:1px solid var(--line);color:var(--text);justify-self:start;border-bottom-left-radius:4px}
+.ai-msg.user{background:var(--accent);color:#fff;justify-self:end;border-bottom-right-radius:4px}
+.ai-nav-btn{display:inline-block;margin-top:8px;background:var(--soft);color:var(--accent-d);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font:600 12.5px system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.ai-nav-btn:hover{background:var(--soft2)}
+.ai-chips{padding:8px 12px;background:#fff;border-top:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.ai-chips::-webkit-scrollbar{display:none}
+.ai-chip{flex:none;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:5px 10px;font:600 12px system-ui,sans-serif;color:var(--accent-d);cursor:pointer}
+.ai-chip:hover{background:var(--soft2)}
+.ai-foot{padding:10px 12px;background:#fff;border-top:1px solid var(--line);display:flex;gap:8px}
+.ai-foot input{flex:1;min-height:40px!important;padding:8px 12px!important;font-size:14px!important}
+.ai-foot button{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:0 14px;font-weight:700;cursor:pointer;display:grid;place-items:center}
+
+/* Уведомления список в модалке */
+.notif-list{display:grid;gap:10px;margin-top:8px}
+.notif-item{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-family:system-ui,sans-serif}
+.notif-item small{color:var(--accent);font-weight:700;font-size:12px}
+.notif-item p{margin:4px 0 0;font-size:14px;color:var(--text)}
+
+/* responsive */
+@media(max-width:1100px){
+  nav ul{display:none;position:absolute;left:0;right:0;top:100%;margin:0;flex-direction:column;gap:0;background:#fff;padding:6px 16px 12px;border-bottom:1px solid var(--line);box-shadow:0 14px 24px rgba(30,90,160,.1)}
+  header.open nav ul{display:flex}
+  nav ul a{display:block;padding:13px 4px;font-size:16px;color:var(--text);border-bottom:1px solid var(--line)}
+  nav ul li:last-child a{border:0;color:var(--accent);font-weight:600}
+  .burger{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--line);background:#fff;color:var(--text);border-radius:12px;cursor:pointer}
+  .m-only{display:block}
+}
+@media(max-width:920px){
+  .steps,.u18-cols,.map-layout,.comm-banner,.chk-grid{grid-template-columns:1fr}
+  .hero{gap:28px;padding:40px 0 32px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:760px){
+ .wrap{padding:0 16px}
+ nav>.btn.sm{display:none}
+ .hero{grid-template-columns:1fr;text-align:center;padding:26px 0 22px}
+ .blob{order:-1;max-width:250px}
+ .blob-art{width:68px;height:68px}
+ .lead{margin:0 auto 20px;font-size:16.5px}
+ .cta,.hero-sub-cta{flex-direction:column}.cta .btn,.hero-sub-cta .btn{width:100%}
+ section{padding:36px 0}
+ .stat{padding:14px 10px}.stat b{font-size:22px}.stat span{font-size:12px}
+ .under18-card,.comm-banner,.chk-card{padding:18px}
+ dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:20px 20px 0 0;max-height:94dvh}
+ .mh{padding:18px 18px 4px}
+ form.dlg-form{padding:8px 18px calc(22px + env(safe-area-inset-bottom,0px))}
+ .row,.card-sub-row{grid-template-columns:1fr}
+ form.dlg-form .btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){#leaves{display:none}.blob::before,.spinner{animation:none}html{scroll-behavior:auto}}
+.acts{display:flex;gap:10px 14px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.card .acts button{margin:0}
+.card .acts .rd{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:8px 16px;min-height:38px}
+.ib{padding:6px 26px 26px}.ib p{margin:10px 0 0;color:var(--muted)}
+.ib h4{margin:20px 0 6px;font:700 15px system-ui,sans-serif}
+.ib ul,.ib ol{margin:0;padding-left:20px;color:var(--muted)}.ib li{margin:5px 0}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font:600 13px system-ui,sans-serif}
+.ib .nb{font:13px/1.5 system-ui,sans-serif;margin:14px 0}
+.full{width:100%}
+.lang{font:600 13.5px system-ui,sans-serif;border:1px solid var(--line);border-radius:999px;padding:6px 10px;background:#fff;color:var(--text);min-height:38px;cursor:pointer}
+footer.ft{background:#14263a;color:#c9d8e8;text-align:left;padding:48px 0 22px;border:0;font-size:15px}
+.fcols{display:grid;grid-template-columns:1fr 1.6fr 1fr 1.2fr auto;gap:28px;align-items:start}
+.ft h4{margin:0 0 14px;color:#fff;font:700 15px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.ft ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ft ul#fdirs{display:block;column-count:2;column-gap:22px}.ft #fdirs li{break-inside:avoid;margin:0 0 10px}
+.ft a,.ft .flink{color:#b9cde2;text-decoration:none;background:none;border:0;padding:0;font:inherit;cursor:pointer;text-align:left}
+.ft a:hover,.ft .flink:hover{color:#fff}
+.ft a.btn,.ft button.btn{color:#fff;display:inline-flex}
+.ft address{font-style:normal;display:grid;gap:8px}
+.soc{display:flex;gap:12px;margin-top:16px}.soc a{width:42px;height:42px;background:#fff;border-radius:8px;display:grid;place-items:center;font-weight:700;color:#14263a;font-family:system-ui}
+.fbar{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid #2c4560;margin-top:36px;padding-top:20px;color:#8ea6bd;font-size:14px}
+.fbar div{display:flex;gap:24px;flex-wrap:wrap}.fbar a,.fbar .flink{color:#8ea6bd}
+@media(max-width:1000px){.fcols{grid-template-columns:1fr 1fr}.fwide{grid-column:1/-1}}
+@media(max-width:560px){.fcols{grid-template-columns:1fr}.ft ul#fdirs{column-count:1}.fbar{flex-direction:column}}
+#authLink{white-space:nowrap}
+@media(max-width:560px){#authLink{padding:6px 12px;min-height:36px}}
+@media print{
+  body>*:not(#actionDlg){display:none!important}
+  #actionDlg{position:static;border:0;box-shadow:none;max-height:none;width:100%}
+  #actionDlg::backdrop,.mh .x,#actDone>h3,#actDone>p,#actDone>div:last-child,#receiptBox>div:last-child{display:none!important}
+}
+</style>
+</head>
+<body>
+<div id="leaves" aria-hidden="true"></div>
+
+<!-- Векторный спрайт иконок -->
+<svg id="svgSprite" aria-hidden="true" style="display:none">
+  <symbol id="i-logo" viewBox="0 0 36 36">
+    <circle cx="18" cy="18" r="17" fill="#2d82c9"/>
+    <path d="M18 25.5s-7.5-4.7-7.5-10.2a4.3 4.3 0 0 1 7.5-2.8 4.3 4.3 0 0 1 7.5 2.8c0 5.5-7.5 10.2-7.5 10.2z" fill="#fff"/>
+    <path d="M11 23.5c2 1.8 4.4 2.7 7 2.7s5-.9 7-2.7" fill="none" stroke="#a9d3f3" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-img" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></symbol>
+  <symbol id="i-hands" viewBox="0 0 24 24"><path d="M11 13.5 8.5 11a2.12 2.12 0 0 1 3-3l2.5 2.5"/><path d="m14.5 10 2.5-2.5a2.12 2.12 0 0 1 3 3L14 16.5a4.5 4.5 0 0 1-6.36 0L4 12.86a2.12 2.12 0 1 1 3-3L9.5 12"/><path d="m17 14 2.5 2.5a2.12 2.12 0 0 1-3 3L14 17"/></symbol>
+  <symbol id="i-aid" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M8 5V3h8v2"/><line x1="12" y1="9" x2="12" y2="15"/><line x1="9" y1="12" x2="15" y2="12"/></symbol>
+  <symbol id="i-elder" viewBox="0 0 24 24"><circle cx="12" cy="6.5" r="3"/><path d="M7 20v-3.5a5 5 0 0 1 10 0V20"/><path d="M18 14v6"/><circle cx="18" cy="13.5" r="1"/></symbol>
+  <symbol id="i-kid" viewBox="0 0 24 24"><circle cx="12" cy="7" r="3.5"/><path d="M6.5 20a5.5 5.5 0 0 1 11 0"/><path d="M9.5 6.5c1-1.5 4-1.5 5 0"/></symbol>
+  <symbol id="i-paw" viewBox="0 0 24 24"><circle cx="7.5" cy="8.5" r="1.8"/><circle cx="12" cy="6.5" r="1.8"/><circle cx="16.5" cy="8.5" r="1.8"/><circle cx="18.5" cy="12.5" r="1.6"/><path d="M12 11.5c-2.8 0-5 2-5 4.5 0 1.7 1.3 2.8 2.8 2.8.9 0 1.6-.4 2.2-.4s1.3.4 2.2.4c1.5 0 2.8-1.1 2.8-2.8 0-2.5-2.2-4.5-5-4.5z"/></symbol>
+  <symbol id="i-tree" viewBox="0 0 24 24"><path d="M12 3 6 11h3.5L6 17h12l-3.5-6H18L12 3z"/><line x1="12" y1="17" x2="12" y2="21"/></symbol>
+  <symbol id="i-food" viewBox="0 0 24 24"><path d="M3 13h18a8 8 0 0 1-18 0z"/><line x1="2" y1="13" x2="22" y2="13"/><path d="M8 7c0-1.5 1-2 1-3.5"/><path d="M12 7c0-1.5 1-2 1-3.5"/><path d="M16 7c0-1.5 1-2 1-3.5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><line x1="10.5" y1="18.5" x2="13.5" y2="18.5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+  <symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 7v11"/><path d="M21 10v8"/><path d="M3 14h18"/><path d="M7 14v-3a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3"/></symbol>
+  <symbol id="i-bowl" viewBox="0 0 24 24"><path d="M4 11h16l-1.5 6.5a2 2 0 0 1-2 1.5H7.5a2 2 0 0 1-2-1.5L4 11z"/><path d="M8 11c0-2 1.8-3.5 4-3.5s4 1.5 4 3.5"/></symbol>
+  <symbol id="i-basket" viewBox="0 0 24 24"><path d="m5 11 4-6"/><path d="m19 11-4-6"/><path d="M3 11h18l-1.6 7.5a2 2 0 0 1-2 1.5H6.6a2 2 0 0 1-2-1.5L3 11z"/></symbol>
+  <symbol id="i-bandage" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="8" rx="4" transform="rotate(-45 12 12)"/><line x1="10.5" y1="10.5" x2="13.5" y2="13.5"/><circle cx="10" cy="14" r=".7" fill="currentColor" stroke="none"/><circle cx="14" cy="10" r=".7" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-glove" viewBox="0 0 24 24"><path d="M7 12V6.5a1.5 1.5 0 0 1 3 0V11"/><path d="M10 11V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M13 11V6.5a1.5 1.5 0 0 1 3 0V12"/><path d="M16 12V9a1.5 1.5 0 0 1 3 0v5.5a5.5 5.5 0 0 1-5.5 5.5H11a5.5 5.5 0 0 1-5-3.2L4.3 13a1.5 1.5 0 0 1 2.5-1.6L7 12z"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><line x1="9" y1="6" x2="20" y2="6"/><line x1="9" y1="12" x2="20" y2="12"/><line x1="9" y1="18" x2="20" y2="18"/><circle cx="4.5" cy="6" r="1.5" fill="currentColor" stroke="none"/><circle cx="4.5" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="4.5" cy="18" r="1.5" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2L12 2z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2.5"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="15" x2="10" y2="15"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="8.5 12.5 11 15 16 9.5"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+</svg>
+
+<header id="hd"><div class="wrap"><nav aria-label="Главное меню">
+<a class="logo" href="#top"><img id="logoImg" class="logo-img" alt="Логотип Рядом"><svg id="logoDefault" class="logo-mark" aria-hidden="true"><use href="#i-logo"/></svg>Рядом<span>.</span></a>
+<ul>
+  <li><a href="#help">Направления</a></li>
+  <li><a href="#events">События</a></li>
+  <li><a href="#checklist">Чек-лист</a></li>
+  <li><a href="#donations">Пожертвования</a></li>
+  <li><a href="#needs">Сборы</a></li>
+  <li><a href="#under18">Несовершеннолетним</a></li>
+  <li><a href="#branches">Филиалы</a></li>
+  <li><a href="#support">Контакты</a></li>
+  <li class="m-only"><a href="#help">Подать заявку</a></li>
+</ul>
+<div class="nav-r">
+  <input type="file" id="logoFileInput" accept="image/*" style="display:none">
+  <button type="button" class="icon-btn" id="logoPickBtn" aria-label="Загрузить логотип" title="Загрузить свой логотип">
+    <svg class="ico-svg" aria-hidden="true"><use href="#i-img"/></svg>
+  </button>
+  <button type="button" class="icon-btn rst" id="logoResetBtn" style="display:none" title="Вернуть стандартный логотип">Сброс</button>
+  <button type="button" class="bell-btn" id="notifOpenBtn" aria-label="Уведомления" title="Уведомления и сообщество">
+    <svg class="ico-svg" aria-hidden="true"><use href="#i-bell"/></svg>
+    <span class="bell-dot" id="bellDot"></span>
+  </button>
+  <a class="btn ghost sm" id="authLink" href="register.html">Войти</a>
+  <select class="lang" id="lang" aria-label="Язык">
+    <option value="ru">RU</option>
+    <option value="en">EN</option>
+    <option value="kk">ҚАЗ</option>
+    <option value="zh">中文</option>
+  </select>
+  <a class="btn sm" href="#events">Записаться на смену</a>
+  <button class="burger" id="bg" type="button" aria-label="Меню" aria-expanded="false">
+    <svg class="ico-svg" aria-hidden="true"><use href="#i-menu"/></svg>
+  </button>
+</div>
+</nav></div></header>
+
+<main id="top">
+<div class="wrap hero">
+<div>
+<h1>Небольшая помощь — <em>большая перемена</em> для кого-то</h1>
+<p class="lead">«Рядом» — единая платформа добрых дел. Выберите направление волонтёрства, запишитесь на смену, подготовьтесь по чек-листу или поддержите сбор.</p>
+<div class="cta">
+  <a class="btn" href="#events">Ближайшие смены</a>
+  <a class="btn ghost" href="#donations">Куда идут пожертвования</a>
+</div>
+<div class="hero-sub-cta">
+  <button type="button" class="btn green sm" id="firstAidBtn">
+    <svg class="ico-svg" aria-hidden="true"><use href="#i-aid"/></svg>
+    <span>Пройти обучение первой помощи</span>
+  </button>
+  <button type="button" class="btn warm sm" id="getHelpBtn">
+    <svg class="ico-svg" aria-hidden="true"><use href="#i-hands"/></svg>
+    <span>Получить помощь</span>
+  </button>
+</div>
+</div>
+<div class="blob">
+  <svg class="blob-art" aria-hidden="true"><use href="#i-hands"/></svg>
+  <img id="heroImg" alt="Волонтёры помогают людям" loading="eager" referrerpolicy="no-referrer">
+  <span class="badge" aria-hidden="true"><svg class="ico-svg fill"><use href="#i-heart"/></svg></span>
+</div>
+</div>
+
+<div class="wrap"><div class="stats">
+<div class="stat"><b>8</b><span>направлений помощи</span></div>
+<div class="stat"><b id="statEv">4</b><span>ближайшие смены</span></div>
+<div class="stat"><b>4</b><span>филиала по стране</span></div>
+<div class="stat"><b>0 ₸</b><span>участие бесплатное</span></div>
+</div></div>
+
+<!-- Направления волонтёрства -->
+<section id="help"><div class="wrap">
+<h2>Чем вы можете помочь</h2>
+<p class="sub">Выберите направление, которое вам ближе. Заявка с документами отправляется напрямую в наш координационный центр через Gmail.</p>
+<div class="grid" id="cards" data-dyn></div>
+</div></section>
+
+<!-- Календарь ближайших событий и смен -->
+<section id="events"><div class="wrap">
+<h2>Ближайшие события и смены</h2>
+<p class="sub">Выберите конкретную дату и город — можно сразу записаться на смену, пока есть свободные места.</p>
+<div class="ev-filters" id="evFilters" data-dyn></div>
+<div class="ev-grid" id="evGrid" data-dyn></div>
+</div></section>
+
+<!-- Волонтёрский профиль / чек-лист новичка -->
+<section id="checklist"><div class="wrap">
+<h2>Чек-лист новичка перед первым выездом</h2>
+<p class="sub">Отметьте пункты подготовки и ознакомьтесь с базовыми правилами безопасности и контактами координатора.</p>
+
+<div class="chk-card">
+  <div>
+    <div class="chk-head-bar">
+      <span id="chkSummary" style="font-weight:700;font-size:15px">Готовность к выезду: 0 из 5 пунктов</span>
+      <span class="chk-counter" id="chkPct">0%</span>
+    </div>
+    <div class="chk-prog" style="margin-top:8px"><div class="chk-prog-fill" id="chkBar" style="width:0%"></div></div>
+  </div>
+
+  <div class="chk-grid">
+    <div class="chk-box">
+      <h3><svg class="ico-svg" style="color:var(--ok)" aria-hidden="true"><use href="#i-list"/></svg><span>Что взять с собой и подготовить</span></h3>
+      <div id="chkItemsList" style="display:grid;gap:8px" data-dyn></div>
+      <button type="button" class="btn sm ghost" id="chkResetBtn" style="justify-self:start;margin-top:4px">Сбросить отметки</button>
+    </div>
+
+    <div class="chk-box">
+      <h3><svg class="ico-svg" style="color:var(--accent-d)" aria-hidden="true"><use href="#i-shield"/></svg><span>Правила безопасности и координатор</span></h3>
+      <ul class="chk-rules">
+        <li>Приходите за 10–15 минут до начала смены и отмечайтесь у координатора площадки.</li>
+        <li>Не передавайте личные контакты подопечных третьим лицам и не делайте фото без разрешения.</li>
+        <li>При плохом самочувствии или спорной ситуации сразу сообщите ответственному на смене.</li>
+        <li>Несовершеннолетним участникам обязательно иметь подписанное согласие родителя.</li>
+      </ul>
+      <div class="chk-coord">
+        <b>Координатор смены и инструктажа («Рядом»):</b>
+        <span>Ежедневно с 09:00 до 20:00 · Штаб: г. Алматы, пр. Абая, 44</span>
+        <div class="chk-coord-links">
+          <a class="wa-link" href="https://wa.me/77473700842?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%93%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D1%8E%D1%81%D1%8C%20%D0%BA%20%D0%BF%D0%B5%D1%80%D0%B2%D0%BE%D0%BC%D1%83%20%D0%B2%D1%8B%D0%B5%D0%B7%D0%B4%D1%83%2C%20%D0%BF%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%20%D0%BF%D0%BE%20%D1%81%D0%BC%D0%B5%D0%BD%D0%B5." target="_blank" rel="noopener noreferrer">
+            <svg class="ico-svg" aria-hidden="true"><use href="#i-chat"/></svg>
+            <span>+7 (747) 370-08-42 (WhatsApp)</span>
+          </a>
+          <a href="https://mail.google.com/mail/?view=cm&fs=1&to=neshelo4@gmail.com&su=%D0%92%D0%BE%D0%BF%D1%80%D0%BE%D1%81%20%D0%BF%D0%BE%20%D0%BF%D0%B5%D1%80%D0%B2%D0%BE%D0%BC%D1%83%20%D0%B2%D1%8B%D0%B5%D0%B7%D0%B4%D1%83%20%C2%AB%D0%A0%D1%8F%D0%B4%D0%BE%D0%BC%C2%BB" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;color:var(--accent);font-weight:600;text-decoration:none">
+            <svg class="ico-svg" aria-hidden="true"><use href="#i-mail"/></svg>
+            <span>neshelo4@gmail.com</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div></section>
+
+<!-- Отдельное окно: Куда идут пожертвования -->
+<section id="donations"><div class="wrap">
+<h2>Куда идут пожертвования</h2>
+<p class="sub">Каждый тенге распределяется по четырём ключевым программам платформы «Рядом». Вы можете поддержать общее направление или выбрать конкретную вещь ниже.</p>
+
+<div class="don-overview">
+  <div class="don-overview-text">
+    <h3>Прозрачное распределение средств</h3>
+    <p>100% пожертвований направляются на закупку продуктов, обучающие программы для людей с инвалидностью, курсы первой помощи и экологические акции в наших филиалах.</p>
+  </div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <button type="button" class="btn" id="donateGeneralBtn">
+      <svg class="ico-svg" aria-hidden="true"><use href="#i-card"/></svg>
+      <span>Сделать пожертвование</span>
+    </button>
+    <button type="button" class="btn green" id="firstAidBtn2">
+      <svg class="ico-svg" aria-hidden="true"><use href="#i-aid"/></svg>
+      <span>Обучение первой помощи</span>
+    </button>
+    <button type="button" class="btn warm" id="getHelpBtn2">
+      <svg class="ico-svg" aria-hidden="true"><use href="#i-hands"/></svg>
+      <span>Получить помощь</span>
+    </button>
+  </div>
+</div>
+
+<div class="don-grid" id="donGrid" data-dyn></div>
+</div></section>
+
+<!-- Окошки / строчки сборов на конкретные вещи -->
+<section id="needs"><div class="wrap">
+<h2>Сборы на конкретные вещи</h2>
+<p class="sub">Точечная помощь: видно точную сумму, сколько уже собрано и сколько осталось до закрытия потребности.</p>
+<div class="needs-grid" id="needsGrid" data-dyn></div>
+</div></section>
+
+<section id="how"><div class="wrap">
+<h2>Как это работает</h2><p class="sub">Три простых шага.</p>
+<div class="steps">
+<div class="step"><h3>Выберите формат участия</h3><p>Волонтёрство, смена в календаре, пожертвование на вещь или обучение первой помощи.</p></div>
+<div class="step"><h3>Заполните заявку</h3><p>Укажите контакты и прикрепите документы (для несовершеннолетних — согласие родителя).</p></div>
+<div class="step"><h3>Отправьте через Gmail</h3><p>Письмо автоматически сформируется для нашего координатора — останется нажать «Отправить».</p></div>
+</div></section>
+
+<!-- Вкладка для несовершеннолетних -->
+<section id="under18"><div class="wrap">
+<h2>Несовершеннолетним участникам</h2>
+<p class="sub">Если вам ещё нет 18 лет, вы можете стать волонтёром только с официального письменного согласия родителя или законного представителя.</p>
+
+<div class="under18-card">
+  <div class="resp-banner" role="alert">
+    <svg class="ico-svg" aria-hidden="true"><use href="#i-alert"/></svg>
+    <div>
+      <b>Важно: полная ответственность за безопасность ребёнка лежит на родителе</b>
+      <span>Подписывая согласие и прикрепляя документ к заявке, родитель (или законный представитель) подтверждает, что полностью берёт на себя ответственность за жизнь, здоровье и безопасность несовершеннолетнего ребёнка во время участия в волонтёрских мероприятиях.</span>
+    </div>
+  </div>
+
+  <div class="u18-cols">
+    <div class="u18-box">
+      <h4>Что нужно для подачи заявки несовершеннолетнему</h4>
+      <ul>
+        <li>Указать в форме заявки свой реальный возраст (от 6 до 17 лет).</li>
+        <li>Заполнить данные родителя, опекуна или законного представителя (ФИО, ИИН/ИНН, телефон, почта).</li>
+        <li><b>Обязательно прикрепить документ</b>, подтверждающий письменное согласие родителя (скан или чёткое фото).</li>
+      </ul>
+    </div>
+    <div class="u18-box">
+      <h4>Как оформить согласие родителя</h4>
+      <ul>
+        <li>Скачайте готовый шаблон согласия или напишите его от руки на листе А4.</li>
+        <li>Родитель должен указать свои ФИО, ИИН, контакты, данные ребёнка и поставить подпись.</li>
+        <li>Сфотографируйте или отсканируйте документ и загрузите его в форме заявки.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="u18-actions">
+    <button type="button" class="btn" id="dlConsentBtn">
+      <svg class="ico-svg" aria-hidden="true"><use href="#i-dl"/></svg>
+      <span>Скачать образец согласия родителя</span>
+    </button>
+    <a class="btn ghost" href="#help">Перейти к выбору направления</a>
+  </div>
+</div>
+</div></section>
+
+<!-- Карта с филиалами -->
+<section id="branches"><div class="wrap">
+<h2>Карта с филиалами</h2>
+<p class="sub">Выберите город, чтобы посмотреть адрес штаба «Рядом», график работы и точку на карте.</p>
+<div class="map-layout">
+  <div class="branch-list" id="branchList" data-dyn></div>
+  <div class="map-box">
+    <iframe class="map-frame" id="mapFrame" title="Карта филиалов Рядом" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    <div class="map-bar" id="mapBar" data-dyn></div>
+  </div>
+</div>
+</div></section>
+
+<!-- Сообщество и уведомления -->
+<section id="community"><div class="wrap">
+<div class="comm-banner">
+  <div>
+    <h3>Присоединяйтесь к сообществу «Рядом»</h3>
+    <p>Получайте уведомления о срочных сборах, новых субботниках, курсах первой помощи и отчётах о пожертвованиях.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+      <button type="button" class="btn sm" id="openNotifFromBanner">
+        <svg class="ico-svg" aria-hidden="true"><use href="#i-bell"/></svg>
+        <span>Посмотреть уведомления</span>
+      </button>
+      <a class="btn ghost sm" href="https://wa.me/77473700842?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B2%D1%81%D1%82%D1%83%D0%BF%D0%B8%D1%82%D1%8C%20%D0%B2%20%D1%81%D0%BE%D0%BE%D0%B1%D1%89%D0%B5%D1%81%D1%82%D0%B2%D0%BE%20%C2%AB%D0%A0%D1%8F%D0%B4%D0%BE%D0%BC%C2%BB." target="_blank" rel="noopener noreferrer">
+        <svg class="ico-svg" aria-hidden="true"><use href="#i-chat"/></svg>
+        <span>Чат сообщества в WhatsApp</span>
+      </a>
+    </div>
+  </div>
+  <form class="comm-form" id="commForm">
+    <input type="text" id="commName" placeholder="Ваше имя" required>
+    <input type="text" id="commContact" placeholder="Ваш WhatsApp или Email" required>
+    <select id="commType" aria-label="Способ уведомлений">
+      <option value="whatsapp">Уведомления в WhatsApp</option>
+      <option value="email">Уведомления на Email</option>
+      <option value="all">Все уведомления сообщества</option>
+    </select>
+    <button type="submit" class="btn">
+      <svg class="ico-svg" aria-hidden="true"><use href="#i-bell"/></svg>
+      <span>Подписаться на уведомления</span>
+    </button>
+    <div class="comm-msg" id="commMsg"></div>
+  </form>
+</div>
+</div></section>
+
+<!-- Наши контакты -->
+<section id="support"><div class="wrap">
+<h2>Наши контакты</h2><p class="sub">Свяжитесь с командой «Рядом» по любым вопросам волонтёрства, пожертвований или получения помощи.</p>
+<div class="contacts">
+<div class="cc"><h3>Единый координационный центр «Рядом»</h3>
+<a class="wa-link" href="https://wa.me/77473700842?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20%C2%AB%D0%A0%D1%8F%D0%B4%D0%BE%D0%BC%C2%BB." target="_blank" rel="noopener noreferrer">
+  <svg class="ico-svg" aria-hidden="true"><use href="#i-chat"/></svg>
+  <span>+7 (747) 370-08-42 (WhatsApp)</span>
+</a>
+<a href="https://mail.google.com/mail/?view=cm&fs=1&to=neshelo4@gmail.com" target="_blank" rel="noopener noreferrer">
+  <svg class="ico-svg" aria-hidden="true"><use href="#i-mail"/></svg>
+  <span>neshelo4@gmail.com</span>
+</a>
+<span>Ежедневно, 09:00–20:00</span></div>
+
+<div class="cc"><h3>Отдел работы с волонтёрами и обучения</h3>
+<a class="wa-link" href="https://wa.me/77473700842?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%92%D0%BE%D0%BF%D1%80%D0%BE%D1%81%20%D0%BF%D0%BE%20%D0%B2%D0%BE%D0%BB%D0%BE%D0%BD%D1%82%D1%91%D1%80%D1%81%D1%82%D0%B2%D1%83%20%D0%B8%20%D0%BE%D0%B1%D1%83%D1%87%D0%B5%D0%BD%D0%B8%D1%8E." target="_blank" rel="noopener noreferrer">
+  <svg class="ico-svg" aria-hidden="true"><use href="#i-chat"/></svg>
+  <span>+7 (747) 370-08-42 (WhatsApp)</span>
+</a>
+<a href="https://mail.google.com/mail/?view=cm&fs=1&to=neshelo4@gmail.com" target="_blank" rel="noopener noreferrer">
+  <svg class="ico-svg" aria-hidden="true"><use href="#i-mail"/></svg>
+  <span>neshelo4@gmail.com</span>
+</a>
+<span>Запись волонтёров и курсы первой помощи</span></div>
+
+<div class="cc"><h3>Служба адресной помощи и пожертвований</h3>
+<a class="wa-link" href="https://wa.me/77473700842?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D0%BE%20%D0%B2%D0%BE%D0%BF%D1%80%D0%BE%D1%81%D1%83%20%D0%BF%D0%BE%D0%BC%D0%BE%D1%89%D0%B8%20%D0%B8%D0%BB%D0%B8%20%D0%BF%D0%BE%D0%B6%D0%B5%D1%80%D1%82%D0%B2%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F." target="_blank" rel="noopener noreferrer">
+  <svg class="ico-svg" aria-hidden="true"><use href="#i-chat"/></svg>
+  <span>+7 (747) 370-08-42 (WhatsApp)</span>
+</a>
+<a href="https://mail.google.com/mail/?view=cm&fs=1&to=neshelo4@gmail.com" target="_blank" rel="noopener noreferrer">
+  <svg class="ico-svg" aria-hidden="true"><use href="#i-mail"/></svg>
+  <span>neshelo4@gmail.com</span>
+</a>
+<span>Главный штаб: г. Алматы, пр. Абая, 44</span></div>
+</div>
+</div></section>
+</main>
+
+<footer class="ft"><div class="wrap">
+<div class="fcols">
+<div><h4>О нас</h4><ul><li><a href="#top">О проекте</a></li><li><a href="#events">События и смены</a></li><li><a href="#checklist">Чек-лист новичка</a></li><li><a href="#donations">Пожертвования</a></li><li><a href="#branches">Филиалы</a></li></ul></div>
+<div class="fwide"><h4>Направления</h4><ul id="fdirs" data-dyn></ul></div>
+<div><h4>Действия</h4><ul>
+<li><a href="#help">Стать волонтёром</a></li>
+<li><button type="button" class="flink" id="ftDonateBtn">Сделать пожертвование</button></li>
+<li><button type="button" class="flink" id="ftFirstAidBtn">Обучение первой помощи</button></li>
+<li><button type="button" class="flink" id="ftGetHelpBtn">Получить помощь</button></li></ul></div>
+<div><h4>Наши контакты</h4><address>
+<a class="wa-link" href="https://wa.me/77473700842?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9F%D0%B8%D1%88%D1%83%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%20%C2%AB%D0%A0%D1%8F%D0%B4%D0%BE%D0%BC%C2%BB." target="_blank" rel="noopener noreferrer">
+  <svg class="ico-svg" aria-hidden="true"><use href="#i-chat"/></svg>
+  <span>+7 (747) 370-08-42</span>
+</a>
+<a href="https://mail.google.com/mail/?view=cm&fs=1&to=neshelo4@gmail.com" target="_blank" rel="noopener noreferrer">
+  <svg class="ico-svg" aria-hidden="true"><use href="#i-mail"/></svg>
+  <span>neshelo4@gmail.com</span>
+</a>
+<span>Ежедневно, 09:00–20:00</span></address></div>
+<div class="fcta"><button type="button" class="btn" id="ftDonateCta">Пожертвовать</button>
+<div class="soc">
+<a href="https://wa.me/77473700842" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">WA</a>
+<a href="#community" aria-label="Сообщество"><svg class="ico-svg" aria-hidden="true"><use href="#i-bell"/></svg></a></div></div>
+</div>
+<div class="fbar"><span>© 2026 Рядом · Делать добро проще, чем кажется</span>
+<div><button type="button" class="flink" id="polBtn">Политика конфиденциальности</button><a href="https://mail.google.com/mail/?view=cm&fs=1&to=neshelo4@gmail.com&su=%D0%96%D0%B0%D0%BB%D0%BE%D0%B1%D0%B0%20%D0%B8%D0%BB%D0%B8%20%D0%BF%D1%80%D0%B5%D0%B4%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5" target="_blank" rel="noopener noreferrer">Жалобы и предложения</a><a href="admin-register.html">Для администратора</a></div></div>
+</div></footer>
+
+<!-- ИИ-помощник -->
+<button type="button" class="ai-fab" id="aiFab" aria-label="Открыть ИИ-помощника">
+  <svg class="ico-svg" aria-hidden="true"><use href="#i-spark"/></svg>
+  <span>ИИ-помощник</span>
+</button>
+<div class="ai-win" id="aiWin" role="dialog" aria-label="ИИ-помощник Рядом">
+  <div class="ai-head">
+    <div>
+      <strong><svg class="ico-svg" aria-hidden="true"><use href="#i-spark"/></svg><span>Рядом AI · Помощник</span></strong>
+      <small>Ответит на любые вопросы и подскажет раздел</small>
+    </div>
+    <button type="button" class="ai-close" id="aiClose" aria-label="Закрыть">×</button>
+  </div>
+  <div class="ai-body" id="aiBody"></div>
+  <div class="ai-chips" id="aiChips"></div>
+  <form class="ai-foot" id="aiForm">
+    <input type="text" id="aiInput" placeholder="Спросите что угодно..." autocomplete="off">
+    <button type="submit" aria-label="Отправить"><svg class="ico-svg" aria-hidden="true"><use href="#i-send"/></svg></button>
+  </form>
+</div>
+
+<!-- Модалка уведомлений -->
+<dialog id="notifDlg" aria-labelledby="ntTitle">
+  <div class="mh"><div><h3 id="ntTitle"><svg class="ico-svg" aria-hidden="true"><use href="#i-bell"/></svg><span>Уведомления сообщества</span></h3><small>Актуальные новости и сборы «Рядом»</small></div><button class="x" type="button" data-close-notif aria-label="Закрыть">×</button></div>
+  <div class="ib">
+    <div class="notif-list">
+      <div class="notif-item"><small>Сегодня · Срочный сбор</small><p>Открыт сбор на тёплую лежанку и корм для приюта. Посмотреть в разделе «Сборы».</p></div>
+      <div class="notif-item"><small>На этой неделе · Смены</small><p>Открыта запись на субботник в парке и практикум первой помощи. Смотрите раздел «События».</p></div>
+      <div class="notif-item"><small>Инклюзия · Новый набор</small><p>Запущена группа обучения работе со смартфонами и навигацией для людей с ограниченными возможностями.</p></div>
+    </div>
+    <p style="margin-top:16px"><a class="btn full" href="#community" id="notifJoinLink">Присоединиться к сообществу</a></p>
+  </div>
+</dialog>
+
+<!-- Модалка: Пожертвование (оплата картой + чек) / Обучение первой помощи / Получить помощь / Запись на смену -->
+<dialog id="actionDlg" aria-labelledby="actTitle">
+  <div id="actFormBox">
+    <div class="mh"><div><h3 id="actTitle">Заявка</h3><small id="actSub">Оформление обращения на платформе «Рядом»</small></div><button class="x" type="button" id="actClose" aria-label="Закрыть">×</button></div>
+    <form class="dlg-form" id="actForm" novalidate>
+      <div class="gmail-info" id="actMailInfo"></div>
+      <label id="actItemLabel" style="display:none">Назначение / смена<input name="item" readonly></label>
+
+      <div id="paySection" style="display:none;gap:12px">
+        <label>Сумма пожертвования (₸) *
+          <input name="amount" id="payAmountInput" type="number" inputmode="numeric" min="100" max="50000000" placeholder="5000">
+          <span class="err" id="payAmountErr"></span>
+        </label>
+        <div class="preset-row" id="payPresets">
+          <button type="button" class="preset-btn" data-amt="1000">1 000 ₸</button>
+          <button type="button" class="preset-btn" data-amt="5000">5 000 ₸</button>
+          <button type="button" class="preset-btn" data-amt="15000">15 000 ₸</button>
+          <button type="button" class="preset-btn" id="payRemBtn" style="display:none">Остаток сбора</button>
+        </div>
+
+        <div class="card-box">
+          <div class="card-box-top">
+            <span><svg class="ico-svg" aria-hidden="true"><use href="#i-card"/></svg><span>Оплата банковской картой (имитация)</span></span>
+            <span class="brand-pill" id="cardBrand">CARD</span>
+          </div>
+          <label>Номер карты *
+            <input name="cardNumber" id="cardNumber" inputmode="numeric" autocomplete="cc-number" maxlength="19" placeholder="4276 0000 0000 0000">
+            <span class="err" id="cardNumErr"></span>
+          </label>
+          <div class="card-sub-row">
+            <label>Срок действия (ММ/ГГ) *
+              <input name="cardExp" id="cardExp" inputmode="numeric" autocomplete="cc-exp" maxlength="5" placeholder="08/28">
+              <span class="err" id="cardExpErr"></span>
+            </label>
+            <label>CVC / CVV *
+              <input name="cardCvc" id="cardCvc" inputmode="numeric" autocomplete="cc-csc" maxlength="4" placeholder="123">
+              <span class="err" id="cardCvcErr"></span>
+            </label>
+          </div>
+          <label>Держатель карты (латиницей) *
+            <input name="cardHolder" id="cardHolder" autocomplete="cc-name" placeholder="IVAN IVANOV">
+            <span class="err" id="cardHolderErr"></span>
+          </label>
+          <label>Email для отправки чека *
+            <input name="recEmail" id="recEmail" type="email" autocomplete="email" placeholder="receipt@example.com">
+            <span class="err" id="recEmailErr"></span>
+          </label>
+        </div>
+      </div>
+
+      <label>Ваше ФИО *<input name="afname" required placeholder="Иванов Иван Иванович"><span class="err" id="afnameErr"></span></label>
+      <div class="row">
+        <label>Телефон (WhatsApp) *<input name="aphone" type="tel" required placeholder="+7 747 370 08 42"><span class="err" id="aphoneErr"></span></label>
+        <label>Город *<input name="acity" required placeholder="Алматы"><span class="err" id="acityErr"></span></label>
+      </div>
+      <label>Комментарий или описание ситуации<textarea name="anote" placeholder="Напишите удобное время, пожелания или какая помощь нужна..."></textarea></label>
+      <button type="submit" class="btn" id="actSubmitBtn">Открыть Gmail и отправить</button>
+    </form>
+  </div>
+
+  <div class="pay-proc" id="payProc">
+    <div class="spinner" aria-hidden="true"></div>
+    <h3>Проводим оплату...</h3>
+    <p style="color:var(--muted);margin:6px 0 0">Проверяем реквизиты карты и формируем электронный чек</p>
+  </div>
+
+  <div class="done" id="actDone">
+    <div class="big"><svg class="ico-svg" aria-hidden="true"><use href="#i-check"/></svg></div>
+    <h3 id="actDoneTitle">Заявка сформирована в Gmail!</h3>
+    <p id="actDoneDesc">Нажмите «Отправить» в открывшемся окне Gmail, чтобы мы получили ваше обращение.</p>
+    <div id="receiptBox" style="display:none"></div>
+    <div style="display:grid;gap:10px;margin-top:16px" id="actDoneBtns">
+      <a class="btn" id="actFallback" href="#" target="_blank" rel="noopener noreferrer">Открыть письмо в Gmail ещё раз ↗</a>
+      <button class="btn ghost" type="button" id="actClose2">Закрыть</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Политика конфиденциальности -->
+<dialog id="policy" aria-labelledby="pt"><div class="mh"><div><h3 id="pt">Политика конфиденциальности</h3></div><button class="x" type="button" data-close2 aria-label="Закрыть">×</button></div>
+<div class="ib"><h4>Какие данные мы запрашиваем</h4><p>ФИО, ИНН, телефон, почта, возраст, страна, город и прикрепляемые документы. Для участников младше 18 лет — данные родителя и обязательный документ согласия родителя. При имитации оплаты вводятся реквизиты карты и почта для чека.</p>
+<h4>Зачем</h4><p>Чтобы зарегистрировать заявку в координационном центре «Рядом», сформировать чек об оплате и связаться с вами.</p>
+<h4>Как отправляется заявка</h4><p>Данные формируются в вашем браузере; обращения и заявки открываются в Gmail для отправки на официальную почту платформы «Рядом».</p>
+<p><button class="btn full" type="button" data-close2>Закрыть</button></p></div></dialog>
+
+<!-- Форма заявки волонтёра -->
+<dialog id="dlg" aria-labelledby="mt">
+<div id="formBox">
+<div class="mh"><div><h3 id="mt" data-dyn>Заявка</h3><small id="mSub" data-dyn>Заполните поля — откроется Gmail для отправки</small></div><button class="x" type="button" id="cl" aria-label="Закрыть">×</button></div>
+<form class="dlg-form" id="f" novalidate>
+<div class="gmail-info" id="targetMailBox" data-dyn></div>
+<label>ФИО<input name="fio" autocomplete="name" placeholder="Иванов Иван Иванович"><span class="err" data-dyn></span></label>
+<label>ИНН<input name="inn" inputmode="numeric" autocomplete="off" placeholder="10–12 цифр"><span class="err" data-dyn></span></label>
+<div class="row">
+<label>Номер телефона<input name="tel" type="tel" autocomplete="tel" placeholder="+7 747 370 08 42"><span class="err" data-dyn></span></label>
+<label>Возраст<input name="age" type="number" inputmode="numeric" min="6" max="100" placeholder="18"><span class="err" data-dyn></span></label>
+</div>
+<label>Почта<input name="mail" type="email" autocomplete="email" placeholder="name@example.com"><span class="err" data-dyn></span></label>
+<div class="row">
+<label>Страна<input name="country" autocomplete="country-name" placeholder="Казахстан"><span class="err" data-dyn></span></label>
+<label>Город<input name="city" autocomplete="address-level2" placeholder="Алматы"><span class="err" data-dyn></span></label>
+</div>
+
+<label>Дополнительные документы (необязательно)
+<div class="file-box" id="fileDrop">
+  <input type="file" id="docsInput" name="docs" multiple accept=".pdf,.doc,.docx,.jpg,.jpeg,.png">
+  <div class="file-top"><span><svg class="ico-svg" aria-hidden="true"><use href="#i-clip"/></svg><span>Выбрать файлы</span></span><span class="file-hint">PDF, JPG, PNG, DOC</span></div>
+</div>
+<div class="file-list" id="fileList" data-dyn></div>
+<span class="err" data-dyn></span>
+</label>
+
+<!-- Блок для несовершеннолетних (< 18 лет) -->
+<div class="minor" id="minor">
+  <div class="resp-banner" role="alert">
+    <svg class="ico-svg" aria-hidden="true"><use href="#i-alert"/></svg>
+    <div>
+      <b>Внимание! Полная ответственность родителя</b>
+      <span>Родитель (законный представитель) полностью несёт ответственность за жизнь, здоровье и безопасность ребёнка во время участия в волонтёрстве. Без документального согласия родителя заявка не принимается.</span>
+    </div>
+  </div>
+
+  <p><b>Вам нет 18 лет.</b> Заполните данные родителя и обязательно прикрепите документ, подтверждающий его согласие.</p>
+  <label>ФИО родителя / представителя<input name="gfio"><span class="err" data-dyn></span></label>
+  <label>ИНН родителя / представителя<input name="ginn" inputmode="numeric" autocomplete="off"><span class="err" data-dyn></span></label>
+  <div class="row">
+    <label>Телефон родителя<input name="gtel" type="tel"><span class="err" data-dyn></span></label>
+    <label>Почта родителя<input name="gmail" type="email"><span class="err" data-dyn></span></label>
+  </div>
+
+  <label id="parentDocLabel">Документ, подтверждающий согласие родителя (обязательно) *
+    <div class="file-box req" id="parentFileDrop">
+      <input type="file" id="parentDocInput" name="parentDoc" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png">
+      <div class="file-top"><span><svg class="ico-svg" aria-hidden="true"><use href="#i-doc"/></svg><span>Загрузить согласие родителя</span></span><span class="file-hint">PDF, JPG, PNG, DOC</span></div>
+    </div>
+    <div class="file-list" id="parentFileList" data-dyn></div>
+    <button type="button" class="tpl-mini" id="dlConsentFormBtn"><svg class="ico-svg" aria-hidden="true"><use href="#i-dl"/></svg><span>Скачать шаблон согласия родителя</span></button>
+    <span class="err" id="parentDocErr" data-dyn></span>
+  </label>
+
+  <label class="chk"><input type="checkbox" name="gok"> Подтверждаю, что родитель дал письменное согласие и полностью несёт ответственность за безопасность ребёнка<span class="err" data-dyn></span></label>
+</div>
+
+<label class="chk"><input type="checkbox" name="ok"> Согласен(на) на обработку персональных данных<span class="err" data-dyn></span></label>
+<button class="btn" type="submit">Открыть Gmail и отправить</button>
+</form>
+</div>
+<div class="done" id="done">
+  <div class="big"><svg class="ico-svg" aria-hidden="true"><use href="#i-mail"/></svg></div>
+  <h3>Письмо сформировано в Gmail!</h3>
+  <p id="dt" data-dyn></p>
+  <div class="warn-attach" id="attachReminder" style="display:none" data-dyn></div>
+  <div style="display:grid;gap:10px;margin-top:16px">
+    <a class="btn" id="gmailFallback" href="#" target="_blank" rel="noopener noreferrer" data-dyn>Открыть письмо в Gmail ещё раз ↗</a>
+    <button class="btn ghost" type="button" id="cl2">Закрыть</button>
+  </div>
+</div>
+</dialog>
+
+<dialog id="info" data-dyn></dialog>
+
+<script src="db.js"></script>
+<script src="shared.js"></script>
+<script>
+/* ===== Загрузка своего логотипа из файла ===== */
+(function(){
+  var STORAGE_KEY="ryadom_custom_logo_v1";
+  var logoImg=document.getElementById("logoImg");
+  var logoDefault=document.getElementById("logoDefault");
+  var logoFileInput=document.getElementById("logoFileInput");
+  var logoPickBtn=document.getElementById("logoPickBtn");
+  var logoResetBtn=document.getElementById("logoResetBtn");
+
+  function applyLogo(dataUrl){
+    if(dataUrl){
+      logoImg.src=dataUrl;
+      logoImg.classList.add("on");
+      logoDefault.classList.add("off");
+      logoResetBtn.style.display="";
+    }else{
+      logoImg.removeAttribute("src");
+      logoImg.classList.remove("on");
+      logoDefault.classList.remove("off");
+      logoResetBtn.style.display="none";
+    }
+  }
+
+  try{
+    var saved=localStorage.getItem(STORAGE_KEY);
+    if(saved)applyLogo(saved);
+  }catch(e){}
+
+  logoPickBtn.onclick=function(){logoFileInput.click()};
+  logoFileInput.addEventListener("change",function(){
+    var file=logoFileInput.files&&logoFileInput.files[0];
+    logoFileInput.value="";
+    if(!file||!file.type.startsWith("image/"))return;
+    if(file.size>2*1024*1024){
+      alert("Выберите изображение до 2 МБ.");
+      return;
+    }
+    var reader=new FileReader();
+    reader.onload=function(){
+      var res=String(reader.result||"");
+      if(!res)return;
+      applyLogo(res);
+      try{localStorage.setItem(STORAGE_KEY,res)}catch(e){}
+    };
+    reader.readAsDataURL(file);
+  });
+
+  logoResetBtn.onclick=function(){
+    applyLogo("");
+    try{localStorage.removeItem(STORAGE_KEY)}catch(e){}
+  };
+})();
+
+/* ===== Наши почта и WhatsApp проекта «Рядом» ===== */
+var OUR_WA="77473700842";
+var OUR_MAIL_MAIN="neshelo4@gmail.com";
+var OUR_MAIL_VOL="neshelo4@gmail.com";
+var OUR_MAIL_HELP="neshelo4@gmail.com";
+
+var HERO="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRD2IfI7_n9D6KC5mb8aoclriIHhl7vWq6CDh67Vyr6j7kMyPInT4X9ZWc&s=10";
+
+function svgIcon(id,cls){
+  return '<svg class="ico-svg'+(cls?" "+cls:"")+'" aria-hidden="true"><use href="#'+id+'"/></svg>';
+}
+
+var CATS=[
+["i-elder","Пожилым людям","Помощь по дому, походы в магазин и аптеку, тёплое общение.","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQvbOajivq35ZaGcmAkySQSaPWLr14xXSmbOorRbATszERU7oq9niRXNe0&s=10"],
+["i-kid","Детям","Развивающие занятия, праздники и поддержка семей в трудной ситуации.","https://ekbmiloserdie.ru/content/contentitems/txt05463/txt05463-fbrq575x.jpg"],
+["i-paw","Животным","Выгул, уход, утепление вольеров и поиск дома для питомцев.","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSpZPEX1sQyywSVcPAhv4WciXi6RH_bWBISdse1LbD1SQ&s=10"],
+["i-tree","Экология","Уборка парков и дворов от мусора, посадка деревьев, раздельный сбор.","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMk_YhiNoXWeg-7oll_wkGn7v4ChRXWGJVXmq8cj2IzEeAOOpnLjrZHlY&s=10"],
+["i-aid","Первая помощь и уход","Сопровождение в поликлиники, обучение навыкам первой помощи.","https://img.magnific.com/free-photo/medicine-student-doing-their-practice-hospital_23-2149040265.jpg?semt=ais_hybrid&w=740&q=80"],
+["i-food","Еда и вещи нуждающимся","Формирование и адресная доставка продуктовых наборов и тёплых вещей.","https://img.magnific.com/free-photo/people-bringing-supplies-neighbors_23-2149139765.jpg?semt=ais_hybrid&w=740&q=80"],
+["i-phone","Обучение и цифровая помощь","Помощь людям с ограниченными возможностями в освоении гаджетов и навигации.","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTyeWGHByL5IGa5g0l1dUTE-tez5fIIWwMGu0sWfbZTFk4XJmUd51yT_dI&s=10"],
+["i-alert","Срочная помощь","Быстрое реагирование, логистика и поддержка в экстренных ситуациях.","https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTRISKMpd8TALKgviqfB_IZ0RXGzwjWIMaaOTHuVAsoJGpoGIuLZYY7mnA&s=10"]];
+
+var INFO=[
+  {who:"С 18 лет (до 18 — с письменного согласия родителя)",intro:"Волонтёры «Рядом» помогают одиноким пожилым людям с покупкой продуктов, лекарств, уборкой по дому и просто уделяют внимание живому общению.",need:["Желание помогать и пунктуальность","Заполненная анкета волонтёра «Рядом»","Для несовершеннолетних — обязательное письменное согласие родителя"],steps:["Нажмите «Подать заявку через Gmail» ниже","Заполните свои данные и прикрепите документы","Координатор «Рядом» свяжется с вами в WhatsApp и подберёт подопечного рядом с домом"]},
+  {who:"С 18 лет (до 18 — с письменного согласия родителя)",intro:"Организуем творческие мастер-классы, помощь с уроками и передачу развивающих наборов детям из семей, оказавшихся в трудной жизненной ситуации.",need:["Доброжелательность и ответственность","Готовность уделять 2–4 часа в неделю","Обязательное согласие родителя, если вам меньше 18 лет"],steps:["Оставьте заявку через форму на сайте","Пройдите короткий онлайн-инструктаж нашего координатора","Присоединяйтесь к выездам в вашем филиале"]},
+  {who:"С 14 лет (до 18 — с письменного согласия родителя)",intro:"Помогаем подшефным приютам и уличным животным: закупаем корм и лежанки, помогаем с выгулом, уборкой вольеров и поиском новых хозяев.",need:["Удобная одежда и обувь для работы с животными","Отсутствие сильной аллергии на шерсть","Согласие родителя (для участников до 18 лет)"],steps:["Подайте заявку на волонтёрство или поддержите сбор на корм/лежанку","Согласуйте день выезда с координатором","Помогайте на месте или дистанционно с пиаром питомцев"]},
+  {who:"Любой возраст (до 18 — с письменного согласия родителя)",intro:"Регулярные субботники, уборка парков, берегов рек и дворов от мусора, сортировка вторсырья и озеленение городских пространств.",need:["Одежда по погоде (перчатки и мешки выдаёт штаб «Рядом»)","Готовность работать в команде на свежем воздухе"],steps:["Оставьте заявку в направлении «Экология»","Подпишитесь на уведомления сообщества, чтобы не пропустить ближайший выезд","Приходите на точку сбора вашего филиала"]},
+  {who:"Обучение с 16 лет, выезды с 18 лет",intro:"Подготовка людей, способных грамотно оказать первую помощь до приезда врачей, а также сопровождение маломобильных граждан в медучреждения.",need:["Прохождение базового практического курса первой помощи «Рядом»","Спокойствие и готовность учиться"],steps:["Запишитесь на обучение первой помощи кнопкой на сайте","Пройдите практикум с инструктором","Получите памятку волонтёра и помогайте на мероприятиях"]},
+  {who:"С 18 лет (до 18 — с письменного согласия родителя)",intro:"Сбор, фасовка и доставка продуктовых наборов и сезонной одежды семьям и одиноким людям, оказавшимся в трудной ситуации.",need:["Аккуратность при сортировке продуктов","По возможности — помощь с доставкой на авто или пешком рядом со штабом"],steps:["Заполните заявку волонтёра","Получите адрес ближайшего склада-филиала «Рядом»","Участвуйте в сборке и передаче наборов"]},
+  {who:"С 16 лет (до 18 — с письменного согласия родителя)",intro:"Индивидуальные занятия по обучению пользованию смартфонами, госуслугами, картами и ориентированию в пространстве для людей с ограниченными возможностями.",need:["Терпение, умение понятно объяснять","Базовые навыки работы со смартфоном и навигатором"],steps:["Подайте заявку в этом направлении","Пройдите вводный инструктаж по этике общения","Проводите занятия в филиале или на дому по согласованию"]},
+  {who:"С 18 лет",intro:"Оперативный штаб «Рядом» для быстрого сбора гуманитарной помощи, координации логистики и поддержки пострадавших в экстренных ситуациях.",need:["Возраст от 18 лет","Готовность оперативно выйти на связь при объявлении сбора"],steps:["Зарегистрируйтесь в резерве срочной помощи","Вступите в WhatsApp-сообщество для получения экстренных уведомлений","Выходите на дежурство по команде штаба"]}
+];
+
+/* ===== События и смены ===== */
+var EVENTS=RY.get("events");
+var activeEventCity="Все";
+var evFiltersEl=document.getElementById("evFilters");
+var evGridEl=document.getElementById("evGrid");
+
+function renderEvents(){
+  var cities=["Все"].concat(EVENTS.map(function(x){return x.city}).filter(function(c,i,a){return a.indexOf(c)===i}));var se=document.getElementById("statEv");if(se)se.textContent=EVENTS.length;
+  evFiltersEl.innerHTML=cities.map(function(c){
+    var lbl=c==="Все"?"Все города":c;
+    return'<button type="button" class="ev-chip'+(activeEventCity===c?" active":"")+'" data-evcity="'+esc(c)+'">'+esc(lbl)+'</button>';
+  }).join("");
+
+  var list=EVENTS.filter(function(ev){return activeEventCity==="Все"||ev.city===activeEventCity});
+  evGridEl.innerHTML="";
+  list.forEach(function(ev){
+    var card=document.createElement("article");
+    card.className="ev-card";
+    var spotCls="ev-spots";
+    var spotText="";
+    if(ev.spots<=0){spotCls+=" full";spotText="Мест нет";}
+    else if(ev.spots<=5){spotCls+=" low";spotText="Осталось "+ev.spots+" мест";}
+    else{spotText=ev.spots+" мест свободно";}
+
+    card.innerHTML=
+      '<div class="ev-top">'
+        +'<span class="ev-date">'+svgIcon("i-cal")+'<span>'+esc(ev.date)+'</span></span>'
+        +'<span class="'+spotCls+'">'+esc(spotText)+'</span>'
+      +'</div>'
+      +'<h3>'+esc(ev.title)+'</h3>'
+      +'<div class="ev-meta"><span>'+svgIcon("i-pin")+'<span>'+esc(ev.city)+'</span></span></div>'
+      +'<p class="ev-desc">'+esc(ev.desc)+'</p>'
+      +'<button type="button" class="btn sm" data-evid="'+ev.id+'"'+(ev.spots<=0?" disabled":"")+'>'
+        +svgIcon("i-check")+'<span>'+(ev.spots<=0?"Запись закрыта":"Записаться на смену")+'</span>'
+      +'</button>';
+    evGridEl.appendChild(card);
+  });
+}
+
+evFiltersEl.addEventListener("click",function(e){
+  var b=e.target.closest("button[data-evcity]");
+  if(b){activeEventCity=b.dataset.evcity;renderEvents();}
+});
+
+evGridEl.addEventListener("click",function(e){
+  var b=e.target.closest("button[data-evid]");
+  if(!b)return;
+  var id=parseInt(b.dataset.evid,10);
+  var ev=EVENTS.find(function(x){return x.id===id});
+  if(!ev||ev.spots<=0)return;
+  openActionModal("shift",ev.title+" ("+ev.date+", "+ev.city+")",null,null,null,ev.city,id);
+});
+
+/* ===== Чек-лист новичка ===== */
+(function(){
+  var CHK_KEY="ryadom_newbie_checklist_v1";
+  var ITEMS=[
+    "Заряженный телефон и доступ к WhatsApp / Gmail",
+    "Удобная одежда по погоде и закрытая обувь",
+    "Бутылка воды и небольшой перекус на смену",
+    "Документ, удостоверяющий личность (или согласие родителя до 18 лет)",
+    "Хорошее настроение и готовность работать в команде"
+  ];
+  var state=[];
+  try{
+    var raw=JSON.parse(localStorage.getItem(CHK_KEY)||"[]");
+    if(Array.isArray(raw))state=raw;
+  }catch(e){}
+
+  var listEl=document.getElementById("chkItemsList");
+  var sumEl=document.getElementById("chkSummary");
+  var pctEl=document.getElementById("chkPct");
+  var barEl=document.getElementById("chkBar");
+  var resetBtn=document.getElementById("chkResetBtn");
+
+  function saveAndRender(){
+    try{localStorage.setItem(CHK_KEY,JSON.stringify(state))}catch(e){}
+    renderChecklist();
+  }
+
+  function renderChecklist(){
+    listEl.innerHTML="";
+    var doneCount=0;
+    ITEMS.forEach(function(txt,idx){
+      var checked=state.indexOf(idx)!==-1;
+      if(checked)doneCount++;
+      var lbl=document.createElement("label");
+      lbl.className="chk-item"+(checked?" done-txt":"");
+      lbl.innerHTML='<input type="checkbox" data-chk="'+idx+'"'+(checked?" checked":"")+'><span>'+esc(txt)+'</span>';
+      listEl.appendChild(lbl);
+    });
+    var pct=Math.round((doneCount/ITEMS.length)*100);
+    sumEl.textContent="Готовность к выезду: "+doneCount+" из "+ITEMS.length+" пунктов";
+    pctEl.textContent=pct+"%";
+    barEl.style.width=pct+"%";
+  }
+
+  listEl.addEventListener("change",function(e){
+    var inp=e.target.closest("input[data-chk]");
+    if(!inp)return;
+    var idx=parseInt(inp.dataset.chk,10);
+    var pos=state.indexOf(idx);
+    if(inp.checked&&pos===-1)state.push(idx);
+    if(!inp.checked&&pos!==-1)state.splice(pos,1);
+    saveAndRender();
+  });
+
+  resetBtn.onclick=function(){state=[];saveAndRender()};
+  renderChecklist();
+})();
+
+var DON_AREAS=[
+  {
+    tag:"Инклюзия и доступность",
+    title:"Обучение пользованию гаджетами и ориентированию в пространстве людям с ограниченными возможностями",
+    desc:"Закупаем адаптированные учебные материалы, оплачиваем работу наставников и проводим практические занятия по навигации в городе и работе со смартфоном.",
+    img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTyeWGHByL5IGa5g0l1dUTE-tez5fIIWwMGu0sWfbZTFk4XJmUd51yT_dI&s=10",
+    ico:"i-phone"
+  },
+  {
+    tag:"Социальная поддержка",
+    title:"Продуктовая помощь людям и семьям, оказавшимся в трудной ситуации",
+    desc:"Формируем базовые продуктовые корзины (крупы, масло, чай, мука, консервы) и адресно доставляем их одиноким пенсионерам и многодетным семьям.",
+    img:"https://img.magnific.com/free-photo/people-bringing-supplies-neighbors_23-2149139765.jpg?semt=ais_hybrid&w=740&q=80",
+    ico:"i-food"
+  },
+  {
+    tag:"Безопасность и навыки",
+    title:"Подготовка людей, способных оказать первую помощь людям",
+    desc:"Оснащаем учебные классы манекенами-тренажёрами, бинтами и аптечками, чтобы каждый желающий мог бесплатно научиться спасать жизни.",
+    img:"https://img.magnific.com/free-photo/medicine-student-doing-their-practice-hospital_23-2149040265.jpg?semt=ais_hybrid&w=740&q=80",
+    ico:"i-aid"
+  },
+  {
+    tag:"Чистый город",
+    title:"Забота об экологии — уборка территории от мусора",
+    desc:"Приобретаем плотные мешки, рабочие перчатки, инвентарь и организуем вывоз собранного мусора и вторсырья после городских и природных субботников.",
+    img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMk_YhiNoXWeg-7oll_wkGn7v4ChRXWGJVXmq8cj2IzEeAOOpnLjrZHlY&s=10",
+    ico:"i-tree"
+  }
+];
+
+var NEEDS=RY.get("needs");
+
+var BRANCHES=[
+  {city:"Алматы (Главный штаб)",addr:"пр. Абая, 44, офис 205",hours:"Ежедневно, 09:00–20:00",bbox:"76.915,43.232,76.945,43.248",marker:"43.2402,76.9301"},
+  {city:"Астана",addr:"ул. Достык, 13, 2 этаж",hours:"Пн–Сб, 10:00–19:00",bbox:"71.415,51.120,71.445,51.136",marker:"51.1282,71.4304"},
+  {city:"Шымкент",addr:"пр. Тауке хана, 62",hours:"Пн–Сб, 10:00–19:00",bbox:"69.585,42.310,69.615,42.326",marker:"42.3181,69.6002"},
+  {city:"Караганда",addr:"пр. Бухар-Жырау, 51/1",hours:"Пн–Пт, 10:00–18:00",bbox:"73.075,49.795,73.105,49.812",marker:"49.8035,73.0902"}
+];
+
+var TR={
+  "Рядом — волонтёрство и помощь":["Ryadom — volunteering & help","Рядом — еріктілік және көмек","Рядом — 志愿服务与公益平台"],
+  "Рядом":["Ryadom","Рядом","Рядом"],
+  "Направления":["Directions","Бағыттар","志愿方向"],
+  "События":["Events","Іс-шаралар","活动排期"],
+  "Чек-лист":["Checklist","Чек-лист","行前清单"],
+  "Пожертвования":["Donations","Қайырымдылық","捐赠去向"],
+  "Сборы":["Fundraising","Жинақтар","物资筹集"],
+  "Несовершеннолетним":["For minors","Кәмелетке толмағандарға","未成年人"],
+  "Филиалы":["Branches","Филиалдар","分支机构"],
+  "Контакты":["Contacts","Байланыс","联系我们"],
+  "Стать волонтёром":["Become a volunteer","Ерікті болу","成为志愿者"],
+  "Записаться на смену":["Join shift","Ауысымға жазылу","报名参加班次"],
+  "Ближайшие смены":["Upcoming shifts","Алдағы ауысымдар","近期志愿场次"],
+  "Подать заявку":["Apply","Өтінім беру","提交申请"],
+  "Небольшая помощь — ":["A little help — ","Шағын көмек — біреу үшін ","一点微小的帮助 — 对他人而言是"],
+  "большая перемена":["a big change","үлкен өзгеріс","巨大的改变"],
+  " для кого-то":[" for someone","",""],
+  "«Рядом» — единая платформа добрых дел. Выберите направление волонтёрства, запишитесь на смену, подготовьтесь по чек-листу или поддержите сбор.":["“Ryadom” is a unified platform for good deeds. Choose a volunteering area, join a shift, prepare with the checklist, or support a fundraiser.","«Рядом» — игі істердің бірыңғай платформасы. Еріктілік бағытын таңдаңыз, ауысымға жазылыңыз, чек-лист бойынша дайындалыңыз немесе жинақты қолдаңыз.","«Рядом» 是一个统一的公益平台。您可以选择志愿服务方向、报名参加志愿场次、按清单做好准备或支持募捐。"],
+  "Куда идут пожертвования":["Where donations go","Қайырымдылық қайда жұмсалады","捐赠资金去向"],
+  "Пройти обучение первой помощи":["Take first-aid training","Алғашқы көмек оқуынан өту","参加急救培训"],
+  "Получить помощь":["Get help","Көмек алу","寻求帮助"],
+  "направлений помощи":["areas of help","көмек бағыты","个帮助方向"],
+  "ближайшие смены":["upcoming shifts","алдағы ауысымдар","场近期志愿活动"],
+  "филиала по стране":["branches nationwide","ел бойынша филиал","个全国分支机构"],
+  "участие бесплатное":["participation is free","қатысу тегін","免费参与"],
+  "Чем вы можете помочь":["How you can help","Сіз немен көмектесе аласыз","您可以如何提供帮助"],
+  "Выберите направление, которое вам ближе. Заявка с документами отправляется напрямую в наш координационный центр через Gmail.":["Choose the area closest to you. Your application and documents are sent directly to our coordination centre via Gmail.","Өзіңізге жақын бағытты таңдаңыз. Құжаттары бар өтінім Gmail арқылы тікелей үйлестіру орталығымызға жіберіледі.","选择最适合您的方向。申请表和附件将通过 Gmail 直接发送至我们的协调中心。"],
+  "Ближайшие события и смены":["Upcoming events & shifts","Алдағы іс-шаралар мен ауысымдар","近期活动与志愿场次"],
+  "Выберите конкретную дату и город — можно сразу записаться на смену, пока есть свободные места.":["Pick a date and city — sign up for a shift while spots are open.","Нақты күн мен қаланы таңдаңыз — бос орындар бар кезде ауысымға бірден жазылуға болады.","选择具体日期和城市——趁还有空位即可立即报名参加场次。"],
+  "Чек-лист новичка перед первым выездом":["New volunteer checklist before your first shift","Алғашқы шығу алдындағы жаңа еріктінің чек-листі","首次出勤前新手清单"],
+  "Отметьте пункты подготовки и ознакомьтесь с базовыми правилами безопасности и контактами координатора.":["Check off your preparation steps and review basic safety rules and coordinator contacts.","Дайындық тармақтарын белгілеп, негізгі қауіпсіздік ережелері мен үйлестіруші байланыстарымен танысыңыз.","勾选准备事项，并了解基本安全规范与协调员联系方式。"],
+  "Что взять с собой и подготовить":["What to bring & prepare","Өзіңізбен не алу керек және дайындық","携带物品与行前准备"],
+  "Правила безопасности и координатор":["Safety rules & coordinator","Қауіпсіздік ережелері және үйлестіруші","安全规范与协调员"],
+  "Сбросить отметки":["Reset checklist","Белгілерді тазалау","清除勾选"],
+  "Каждый тенге распределяется по четырём ключевым программам платформы «Рядом». Вы можете поддержать общее направление или выбрать конкретную вещь ниже.":["Every tenge is allocated across four core programs of the “Ryadom” platform. You can support a general program or fund a specific item below.","Әрбір теңге «Рядом» платформасының төрт негізгі бағдарламасы бойынша бөлінеді. Жалпы бағытты қолдауға немесе төмендегі нақты затты таңдауға болады.","每一分钱都将分配到 «Рядом» 平台的四大核心项目中。您可以支持整体项目，或在下方选择具体物资进行资助。"],
+  "Прозрачное распределение средств":["Transparent allocation of funds","Қаражаттың ашық бөлінуі","资金透明分配"],
+  "100% пожертвований направляются на закупку продуктов, обучающие программы для людей с инвалидностью, курсы первой помощи и экологические акции в наших филиалах.":["100% of donations go toward food packages, training programs for people with disabilities, first-aid courses, and eco clean-ups at our branches.","Қайырымдылықтың 100%-ы азық-түлік сатып алуға, мүгедектігі бар адамдарға арналған оқыту бағдарламаларына, алғашқы көмек курстарына және филиалдарымыздағы эко-акцияларға бағытталады.","100% 的捐款将用于采购食品、残障人士技能培训、急救课程以及各分支机构的环保公益活动。"],
+  "Сделать пожертвование":["Make a donation","Қайырымдылық жасау","我要捐赠"],
+  "Обучение первой помощи":["First-aid training","Алғашқы көмек оқуы","急救培训"],
+  "Сборы на конкретные вещи":["Fundraising for specific items","Нақты заттарға арналған жинақтар","具体物资筹集"],
+  "Точечная помощь: видно точную сумму, сколько уже собрано и сколько осталось до закрытия потребности.":["Targeted help: see the exact cost, how much has been raised, and how much remains.","Нақты көмек: нақты сомасы, қанша жиналғаны және қажеттілікті жабуға қанша қалғаны көрінеді.","精准帮扶：清晰展示目标金额、已筹金额以及剩余所需金额。"],
+  "Как это работает":["How it works","Бұл қалай жұмыс істейді","运行方式"],
+  "Три простых шага.":["Three simple steps.","Үш қарапайым қадам.","三个简单步骤。"],
+  "Выберите формат участия":["Choose how to participate","Қатысу форматын таңдаңыз","选择参与方式"],
+  "Волонтёрство, смена в календаре, пожертвование на вещь или обучение первой помощи.":["Volunteering, a calendar shift, donating for an item, or first-aid training.","Еріктілік, күнтізбедегі ауысым, затқа қайырымдылық жасау немесе алғашқы көмекке оқу.","志愿服务、日历场次、具体物资捐赠或急救技能培训。"],
+  "Заполните заявку":["Fill in the request","Өтінімді толтырыңыз","填写申请表"],
+  "Укажите контакты и прикрепите документы (для участников до 18 лет — согласие родителя).":["Enter your contacts and attach documents (for participants under 18 — parental consent).","Байланыс деректерін көрсетіп, құжаттарды тіркеңіз (18 жасқа дейінгілер үшін — ата-ана келісімі).","填写联系方式并附上相关文件（18岁以下参与者需提供家长同意书）。"],
+  "Отправьте через Gmail":["Send via Gmail","Gmail арқылы жіберіңіз","通过 Gmail 发送"],
+  "Письмо автоматически сформируется для нашего координатора — останется нажать «Отправить».":["An email is automatically drafted for our coordinator — just click “Send”.","Хат үйлестірушімізге автоматты түрде құрастырылады — тек «Жіберу» батырмасын басу қалады.","系统将自动生成发送给我们协调员的邮件，您只需点击“发送”即可。"],
+  "Несовершеннолетним участникам":["For minor participants","Кәмелетке толмаған қатысушыларға","未成年参与者须知"],
+  "Если вам ещё нет 18 лет, вы можете стать волонтёром только с официального письменного согласия родителя или законного представителя.":["If you are under 18, you can volunteer only with the official written consent of a parent or legal guardian.","Егер сіз 18 жасқа толмаған болсаңыз, ата-анаңыздың немесе заңды өкіліңіздің ресми жазбаша келісімімен ғана ерікті бола аласыз.","如果您未满 18 周岁，必须在家长或法定监护人出具正式书面同意书的情况下才能成为志愿者。"],
+  "Важно: полная ответственность за безопасность ребёнка лежит на родителе":["Important: the parent bears full responsibility for the child’s safety","Маңызды: баланың қауіпсіздігі үшін толық жауапкершілік ата-анаға жүктеледі","重要提示：家长对未成年子女的安全承担全部责任"],
+  "Подписывая согласие и прикрепляя документ к заявке, родитель (или законный представитель) подтверждает, что полностью берёт на себя ответственность за жизнь, здоровье и безопасность несовершеннолетнего ребёнка во время участия в волонтёрских мероприятиях.":["By signing the consent and attaching the document to the application, the parent (or legal guardian) confirms that they assume full responsibility for the life, health and safety of the minor during volunteer activities.","Келісімге қол қойып, құжатты өтінімге тіркей отырып, ата-ана (немесе заңды өкіл) кәмелетке толмаған баланың еріктілік іс-шараларға қатысуы кезіндегі өмірі, денсаулығы және қауіпсіздігі үшін жауапкершілікті толығымен өз мойнына алатынын растайды.","签署同意书并将文件附在申请表中，即表示家长（或法定监护人）确认对未成年子女在参与志愿活动期间的生命、健康与安全承担全部责任。"],
+  "Скачать образец согласия родителя":["Download parental consent template","Ата-ана келісімінің үлгісін жүктеу","下载家长同意书模板"],
+  "Перейти к выбору направления":["Go to directions","Бағытты таңдауға өту","前往选择志愿方向"],
+  "Карта с филиалами":["Branch map","Филиалдар картасы","分支机构地图"],
+  "Выберите город, чтобы посмотреть адрес штаба «Рядом», график работы и точку на карте.":["Choose a city to view the “Ryadom” branch address, working hours, and map location.","«Рядом» штабының мекенжайын, жұмыс кестесін және картадағы орнын көру үшін қаланы таңдаңыз.","选择城市以查看 «Рядом» 办公地点、营业时间及地图位置。"],
+  "Присоединяйтесь к сообществу «Рядом»":["Join the “Ryadom” community","«Рядом» қауымдастығына қосылыңыз","加入 «Рядом» 公益社区"],
+  "Получайте уведомления о срочных сборах, новых субботниках, курсах первой помощи и отчётах о пожертвованиях.":["Receive notifications about urgent fundraisers, clean-up events, first-aid courses, and donation reports.","Жедел жинақтар, жаңа сенбіліктер, алғашқы көмек курстары және қайырымдылық есептері туралы хабарламалар алыңыз.","及时获取紧急募捐、环保公益活动、急救课程及捐款报告的通知。"],
+  "Посмотреть уведомления":["View notifications","Хабарландыруларды көру","查看最新通知"],
+  "Чат сообщества в WhatsApp":["WhatsApp community chat","WhatsApp қауымдастық чаты","加入 WhatsApp 社区群"],
+  "Ваше имя":["Your name","Сіздің атыңыз","您的姓名"],
+  "Ваш WhatsApp или Email":["Your WhatsApp or Email","Сіздің WhatsApp немесе Email","您的 WhatsApp 或电子邮箱"],
+  "Подписаться на уведомления":["Subscribe to notifications","Хабарландыруларға жазылу","订阅社区通知"],
+  "Наши контакты":["Our contacts","Біздің байланыстар","联系我们"],
+  "Свяжитесь с командой «Рядом» по любым вопросам волонтёрства, пожертвований или получения помощи.":["Contact the “Ryadom” team for any questions about volunteering, donations, or receiving help.","Еріктілік, қайырымдылық немесе көмек алу бойынша кез келген сұрақтармен «Рядом» командасына хабарласыңыз.","如有任何关于志愿服务、捐款或寻求帮助的问题，请联系 «Рядом» 团队。"],
+  "ИИ-помощник":["AI Assistant","ЖИ-көмекші","AI 智能助手"],
+  "Спросите что угодно...":["Ask anything...","Кез келген сұрақ қойыңыз...","请输入您的问题..."],
+  "Читать":["Read","Оқу","了解详情"],
+  "Подать заявку →":["Apply →","Өтінім беру →","立即申请 →"],
+  "Поддержать сбор":["Support item","Жинақты қолдау","支持此项筹集"],
+  "Собрано":["Raised","Жиналды","已筹集"],
+  "Осталось":["Remaining","Қалды","还差"],
+  "Пожилым людям":["For elderly people","Қарттарға","关爱老人"],
+  "Детям":["For children","Балаларға","关爱儿童"],
+  "Животным":["For animals","Жануарларға","救助动物"],
+  "Экология":["Ecology","Экология","环境保护"],
+  "Первая помощь и уход":["First aid & care","Алғашқы көмек және күтім","急救与陪护"],
+  "Еда и вещи нуждающимся":["Food & essentials","Мұқтаждарға азық-түлік пен заттар","食品与物资救助"],
+  "Обучение и цифровая помощь":["Digital & navigation training","Цифрлық және бағдарлау оқуы","残障人士数字与出行培训"],
+  "Срочная помощь":["Urgent help","Шұғыл көмек","紧急救援"],
+  "Открыть в WhatsApp":["Open in WhatsApp","WhatsApp-та ашу","在 WhatsApp 中打开"],
+  "Подать заявку через Gmail":["Apply via Gmail","Gmail арқылы өтінім беру","通过 Gmail 提交申请"],
+  "Что нужно для начала":["What you need to start","Бастау үшін не керек","开始前需要准备"],
+  "Как начать":["How to start","Қалай бастау керек","如何开始"]
+};
+
+var lang="ru";try{var sv=localStorage.getItem("lang");if(["en","kk","zh"].indexOf(sv)!==-1)lang=sv}catch(e){}
+function L(k){var t=TR[k];if(lang==="ru"||!t)return k;var idx=lang==="en"?0:(lang==="kk"?1:2);return t[idx]||k}
+function q(x){return lang==="en"?"\u201c"+x+"\u201d":(lang==="zh"?"「"+x+"」":"\u00ab"+x+"\u00bb")}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function pic(img){img.referrerPolicy="no-referrer";img.addEventListener("error",function(){img.remove()})}
+function fmtNum(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g," ")}
+
+function downloadConsentTemplate(){
+  var txt=[
+    "СОГЛАСИЕ РОДИТЕЛЯ (ЗАКОННОГО ПРЕДСТАВИТЕЛЯ)",
+    "на участие несовершеннолетнего в волонтёрской деятельности платформы «Рядом»",
+    "",
+    "Я, _________________________________________________________________________,",
+    "                        (ФИО родителя / законного представителя)",
+    "ИИН / ИНН: _________________________, телефон: _____________________________,",
+    "являясь родителем (законным представителем) несовершеннолетнего ребёнка:",
+    "ФИО ребёнка: _______________________________________________________________,",
+    "дата рождения / возраст: ___________________, ИИН / ИНН: ___________________,",
+    "",
+    "даю своё добровольное письменное согласие на участие моего ребёнка",
+    "в волонтёрских мероприятиях платформы «Рядом».",
+    "",
+    "ПОДТВЕРЖДЕНИЕ ПОЛНОЙ ОТВЕТСТВЕННОСТИ:",
+    "Я подтверждаю, что полностью несу ответственность за жизнь, здоровье,",
+    "поведение и безопасность моего ребёнка во время следования к месту проведения",
+    "волонтёрских мероприятий, во время их проведения и при возвращении обратно.",
+    "",
+    "Дата: «___» ______________ 202__ г.          Подпись родителя: ______________"
+  ].join("\n");
+  var blob=new Blob(["\uFEFF"+txt],{type:"text/plain;charset=utf-8"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="Soglasie_roditelya_Ryadom.txt";
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);
+}
+document.getElementById("dlConsentBtn").onclick=downloadConsentTemplate;
+document.getElementById("dlConsentFormBtn").onclick=downloadConsentTemplate;
+
+var hero=document.getElementById("heroImg");pic(hero);hero.src=HERO;
+
+var cards=document.getElementById("cards");
+function renderCards(){cards.textContent="";CATS.forEach(function(c,i){
+ var d=document.createElement("article");d.className="card";
+ d.innerHTML='<div class="ph" aria-hidden="true">'+svgIcon(c[0],"ph-art")+'</div><div class="cb"><h3>'+esc(L(c[1]))+'</h3><p>'+esc(c[2])+'</p><div class="acts"><button type="button" class="rd" data-r="'+i+'">'+L("Читать")+'</button><button type="button" data-i="'+i+'">'+L("Подать заявку →")+'</button></div></div>';
+ var im=document.createElement("img");im.alt=L(c[1]);im.loading="lazy";im.decoding="async";pic(im);im.src=c[3];
+ d.querySelector(".ph").appendChild(im);
+ cards.appendChild(d);
+})}
+
+var donGrid=document.getElementById("donGrid");
+function renderDonations(){
+  donGrid.innerHTML="";
+  DON_AREAS.forEach(function(item){
+    var el=document.createElement("article");
+    el.className="don-card";
+    el.innerHTML='<div class="ph" aria-hidden="true">'+svgIcon(item.ico,"ph-art")+'</div><div class="cb"><span class="don-tag">'+esc(item.tag)+'</span><h3>'+esc(item.title)+'</h3><p>'+esc(item.desc)+'</p></div>';
+    var im=document.createElement("img");im.alt=item.title;im.loading="lazy";pic(im);im.src=item.img;
+    el.querySelector(".ph").appendChild(im);
+    donGrid.appendChild(el);
+  });
+}
+
+var needsGrid=document.getElementById("needsGrid");
+function renderNeeds(){
+  needsGrid.innerHTML="";
+  NEEDS.forEach(function(n,idx){
+    var pct=Math.min(100,Math.round((n.raised/n.goal)*100));
+    var left=Math.max(0,n.goal-n.raised);
+    var card=document.createElement("article");
+    card.className="need-card";
+    card.innerHTML=
+      '<div class="need-top"><div class="need-ico">'+svgIcon(n.ico)+'</div><div><h3>'+esc(n.title)+'</h3><small>'+esc(L(n.cat))+' · '+pct+'%</small></div></div>'
+      +'<p class="need-desc">'+esc(n.desc)+'</p>'
+      +'<div class="prog-wrap">'
+        +'<div class="prog-bar"><div class="prog-fill" style="width:'+pct+'%"></div></div>'
+        +'<div class="prog-nums"><span>'+L("Собрано")+': <b>'+fmtNum(n.raised)+' ₸</b></span><span>'+L("Осталось")+': <b>'+fmtNum(left)+' ₸</b></span></div>'
+      +'</div>'
+      +'<button type="button" class="btn sm" data-need="'+idx+'">'+svgIcon("i-card")+'<span>'+L("Поддержать сбор")+'</span></button>';
+    needsGrid.appendChild(card);
+  });
+}
+needsGrid.addEventListener("click",function(e){
+  var b=e.target.closest("button[data-need]");
+  if(b){
+    var idx=parseInt(b.dataset.need,10);
+    var item=NEEDS[idx];
+    var left=Math.max(0,item.goal-item.raised);
+    openActionModal("donate",item.title,left>0?left:1000,idx,left);
+  }
+});
+
+var activeBranch=0;
+var branchList=document.getElementById("branchList");
+var mapFrame=document.getElementById("mapFrame");
+var mapBar=document.getElementById("mapBar");
+function renderBranches(){
+  branchList.innerHTML="";
+  BRANCHES.forEach(function(b,i){
+    var btn=document.createElement("button");
+    btn.type="button";
+    btn.className="branch-btn"+(i===activeBranch?" active":"");
+    btn.dataset.b=i;
+    btn.innerHTML='<strong>'+svgIcon("i-pin")+'<span>'+esc(b.city)+'</span></strong><span>'+esc(b.addr)+'</span><small>'+svgIcon("i-clock")+'<span>'+esc(b.hours)+'</span></small>';
+    branchList.appendChild(btn);
+  });
+  var cur=BRANCHES[activeBranch];
+  mapFrame.src="https://www.openstreetmap.org/export/embed.html?bbox="+encodeURIComponent(cur.bbox)+"&layer=mapnik&marker="+encodeURIComponent(cur.marker);
+  mapBar.innerHTML='<span><b>'+esc(cur.city)+':</b> '+esc(cur.addr)+'</span><a class="wa-link" href="https://wa.me/'+OUR_WA+'?text='+encodeURIComponent("Здравствуйте! Подскажите по филиалу: "+cur.city)+'" target="_blank" rel="noopener noreferrer">'+svgIcon("i-chat")+'<span>'+L("Открыть в WhatsApp")+'</span></a>';
+}
+branchList.addEventListener("click",function(e){
+  var b=e.target.closest("button[data-b]");
+  if(b){activeBranch=parseInt(b.dataset.b,10);renderBranches();}
+});
+
+(function(){var box=document.getElementById("leaves"),cols=["#7bbcf0","#5aa5e3","#a9d3f7","#4b92d1","#bfe0fa","#6fb3ea"],n=innerWidth<700?11:24;
+for(var i=0;i<n;i++){var l=document.createElement("i"),z=16+Math.random()*28;
+var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2C6 6 4 12 6 18c1 2 3 3 6 4 6-3 8-9 6-16C16 4 14 3 12 2z" fill="'+cols[i%6]+'"/><path d="M12 5v16" stroke="#fff" stroke-opacity=".55" fill="none"/></svg>';
+l.style.cssText="left:"+Math.random()*100+"%;width:"+z+"px;height:"+z+"px;opacity:"+(.35+Math.random()*.4)+';background-image:url("data:image/svg+xml,'+encodeURIComponent(svg)+'");animation-duration:'+(14+Math.random()*16)+"s,"+(3+Math.random()*4)+"s;animation-delay:"+(-Math.random()*30)+"s,"+(-Math.random()*6)+"s";
+box.appendChild(l)}})();
+
+var hd=document.getElementById("hd"),bg=document.getElementById("bg");
+function menu(o){hd.classList.toggle("open",o);bg.setAttribute("aria-expanded",o)}
+bg.onclick=function(){menu(!hd.classList.contains("open"))};
+hd.querySelectorAll("ul a").forEach(function(a){a.addEventListener("click",function(){menu(false)})});
+
+var notifDlg=document.getElementById("notifDlg");
+function openNotifs(){
+  document.getElementById("bellDot").style.display="none";
+  notifDlg.showModal();
+  document.body.classList.add("lock");
+}
+document.getElementById("notifOpenBtn").onclick=openNotifs;
+document.getElementById("openNotifFromBanner").onclick=openNotifs;
+notifDlg.addEventListener("click",function(e){if(e.target===notifDlg||e.target.closest("[data-close-notif]"))notifDlg.close()});
+document.getElementById("notifJoinLink").onclick=function(){notifDlg.close()};
+notifDlg.addEventListener("close",unlock);
+
+document.getElementById("commForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var nm=document.getElementById("commName").value.trim();
+  var ct=document.getElementById("commContact").value.trim();
+  var tp=document.getElementById("commType").value;
+  if(!nm||!ct)return;
+  var msgEl=document.getElementById("commMsg");
+  msgEl.textContent="Подписка оформлена для " + nm + " — подтвердите отправку в открывшемся окне Gmail.";
+  var m=RY.mail({type:"Подписка на уведомления",to:OUR_MAIL_MAIN,name:nm,subject:"Подписка на уведомления",sections:[["Данные подписчика",[["Имя",nm],["Контакт",ct],["Канал",tp==="whatsapp"?"WhatsApp":(tp==="email"?"Email":"Все уведомления")]]]],note:"Прошу добавить меня в сообщество и рассылку «Рядом»."});
+  window.open(m.url,"_blank","noopener,noreferrer");
+  e.target.reset();
+});
+
+/* ===== Модалка действий + Имитация оплаты картой + Полноценный чек + Запись на смену ===== */
+var actionDlg=document.getElementById("actionDlg");
+var actForm=document.getElementById("actForm");
+var actMode="donate";
+var activeNeedIdx=null;
+var activeEventId=null;
+var lastReceiptText="";
+
+var cardNumEl=document.getElementById("cardNumber");
+var cardExpEl=document.getElementById("cardExp");
+var cardCvcEl=document.getElementById("cardCvc");
+var cardHolderEl=document.getElementById("cardHolder");
+var cardBrandEl=document.getElementById("cardBrand");
+var payAmountEl=document.getElementById("payAmountInput");
+var payRemBtn=document.getElementById("payRemBtn");
+
+function detectCardBrand(digits){
+  if(/^4/.test(digits))return "VISA";
+  if(/^5[1-5]|^2(22[1-9]|2[3-9]\d|[3-6]\d\d|7[01]\d|720)/.test(digits))return "MASTERCARD";
+  if(/^220[0-4]/.test(digits))return "MIR";
+  if(/^(352[89]|35[3-8]\d)/.test(digits))return "JCB";
+  return "CARD";
+}
+
+cardNumEl.addEventListener("input",function(){
+  var raw=cardNumEl.value.replace(/\D/g,"").slice(0,16);
+  cardNumEl.value=raw.replace(/(\d{4})(?=\d)/g,"$1 ");
+  cardBrandEl.textContent=detectCardBrand(raw);
+});
+
+cardExpEl.addEventListener("input",function(){
+  var raw=cardExpEl.value.replace(/\D/g,"").slice(0,4);
+  if(raw.length>=3)cardExpEl.value=raw.slice(0,2)+"/"+raw.slice(2);
+  else cardExpEl.value=raw;
+});
+
+cardCvcEl.addEventListener("input",function(){
+  cardCvcEl.value=cardCvcEl.value.replace(/\D/g,"").slice(0,4);
+});
+
+document.getElementById("payPresets").addEventListener("click",function(e){
+  var btn=e.target.closest(".preset-btn[data-amt]");
+  if(btn){
+    payAmountEl.value=btn.dataset.amt;
+    document.querySelectorAll("#payPresets .preset-btn").forEach(function(b){b.classList.remove("active")});
+    btn.classList.add("active");
+  }
+});
+
+function clearActionErrors(){
+  ["payAmountErr","cardNumErr","cardExpErr","cardCvcErr","cardHolderErr","recEmailErr","afnameErr","aphoneErr","acityErr"].forEach(function(id){
+    var el=document.getElementById(id);
+    if(el)el.textContent="";
+  });
+  actForm.querySelectorAll("[aria-invalid]").forEach(function(x){x.removeAttribute("aria-invalid")});
+}
+function markErr(el,errId,msg){
+  if(el)el.setAttribute("aria-invalid","true");
+  var s=document.getElementById(errId);
+  if(s)s.textContent=msg;
+  return false;
+}
+function clearErr(el,errId){
+  if(el)el.removeAttribute("aria-invalid");
+  var s=document.getElementById(errId);
+  if(s)s.textContent="";
+  return true;
+}
+
+function openActionModal(mode,itemName,suggestedSum,needIdx,remAmount,presetCity,evId){
+  actMode=mode;
+  activeNeedIdx=(typeof needIdx==="number")?needIdx:null;
+  activeEventId=(typeof evId==="number")?evId:null;
+  lastReceiptText="";
+  actForm.reset();
+  clearActionErrors();
+  document.querySelectorAll("#payPresets .preset-btn").forEach(function(b){b.classList.remove("active")});
+
+  document.getElementById("actFormBox").style.display="";
+  document.getElementById("payProc").classList.remove("on");
+  document.getElementById("actDone").style.display="none";
+  document.getElementById("receiptBox").style.display="none";
+  document.getElementById("receiptBox").innerHTML="";
+  document.getElementById("actFallback").style.display="none";
+  cardBrandEl.textContent="CARD";
+
+  var titleEl=document.getElementById("actTitle");
+  var subEl=document.getElementById("actSub");
+  var infoEl=document.getElementById("actMailInfo");
+  var itemLbl=document.getElementById("actItemLabel");
+  var paySec=document.getElementById("paySection");
+  var submitBtn=document.getElementById("actSubmitBtn");
+
+  itemLbl.style.display="none";
+  paySec.style.display="none";
+  payRemBtn.style.display="none";
+
+  if(presetCity)actForm.acity.value=presetCity;
+  var S=RY.session();if(S&&S.role==="user"){actForm.afname.value=S.name;actForm.aphone.value=S.phone||""}
+
+  if(mode==="donate"){
+    titleEl.innerHTML=svgIcon("i-card")+"<span>"+(itemName?"Поддержать сбор":"Сделать пожертвование")+"</span>";
+    subEl.textContent="Имитация оплаты банковской картой и формирование чека";
+    infoEl.innerHTML="Получатель платежа: <b>Платформа «Рядом» · Благотворительный счёт ("+OUR_MAIL_HELP+")</b>";
+    paySec.style.display="grid";
+    submitBtn.innerHTML=svgIcon("i-card")+"<span>Оплатить и получить чек</span>";
+    if(suggestedSum)payAmountEl.value=suggestedSum;
+    if(itemName){
+      itemLbl.style.display="grid";
+      actForm.item.value=itemName;
+    }
+    if(typeof remAmount==="number"&&remAmount>0){
+      payRemBtn.style.display="";
+      payRemBtn.textContent="Остаток: "+fmtNum(remAmount)+" ₸";
+      payRemBtn.onclick=function(){
+        payAmountEl.value=remAmount;
+        document.querySelectorAll("#payPresets .preset-btn").forEach(function(b){b.classList.remove("active")});
+        payRemBtn.classList.add("active");
+      };
+    }
+  }else if(mode==="shift"){
+    titleEl.innerHTML=svgIcon("i-cal")+"<span>Запись на смену</span>";
+    subEl.textContent="Отправка через Gmail координатору смен «Рядом»";
+    infoEl.innerHTML="Координатор смены: <b>Платформа «Рядом» ("+OUR_MAIL_VOL+")</b>";
+    if(itemName){
+      itemLbl.style.display="grid";
+      actForm.item.value=itemName;
+    }
+    submitBtn.innerHTML=svgIcon("i-send")+"<span>Подтвердить запись через Gmail</span>";
+  }else if(mode==="firstaid"){
+    titleEl.innerHTML=svgIcon("i-aid")+"<span>Запись на обучение первой помощи</span>";
+    subEl.textContent="Отправка через Gmail в учебный центр «Рядом»";
+    infoEl.innerHTML="Получатель: <b>Учебный центр «Рядом» ("+OUR_MAIL_VOL+")</b>";
+    submitBtn.innerHTML=svgIcon("i-send")+"<span>Открыть Gmail и отправить</span>";
+  }else{
+    titleEl.innerHTML=svgIcon("i-hands")+"<span>Заявка на получение помощи</span>";
+    subEl.textContent="Отправка через Gmail в службу поддержки «Рядом»";
+    infoEl.innerHTML="Получатель: <b>Служба адресной помощи «Рядом» ("+OUR_MAIL_HELP+")</b>";
+    submitBtn.innerHTML=svgIcon("i-send")+"<span>Открыть Gmail и отправить</span>";
+  }
+
+  actionDlg.showModal();
+  document.body.classList.add("lock");
+}
+
+document.getElementById("firstAidBtn").onclick=function(){openActionModal("firstaid")};
+document.getElementById("firstAidBtn2").onclick=function(){openActionModal("firstaid")};
+document.getElementById("ftFirstAidBtn").onclick=function(){openActionModal("firstaid")};
+document.getElementById("getHelpBtn").onclick=function(){openActionModal("help")};
+document.getElementById("getHelpBtn2").onclick=function(){openActionModal("help")};
+document.getElementById("ftGetHelpBtn").onclick=function(){openActionModal("help")};
+document.getElementById("donateGeneralBtn").onclick=function(){openActionModal("donate")};
+document.getElementById("ftDonateBtn").onclick=function(){openActionModal("donate")};
+document.getElementById("ftDonateCta").onclick=function(){openActionModal("donate")};
+
+document.getElementById("actClose").onclick=function(){actionDlg.close()};
+document.getElementById("actClose2").onclick=function(){actionDlg.close()};
+actionDlg.addEventListener("click",function(e){if(e.target===actionDlg)actionDlg.close()});
+actionDlg.addEventListener("close",unlock);
+
+function validExpiry(val){
+  var m=val.match(/^(\d{2})\/(\d{2})$/);
+  if(!m)return false;
+  var mm=parseInt(m[1],10);
+  var yy=2000+parseInt(m[2],10);
+  if(mm<1||mm>12)return false;
+  var now=new Date();
+  var curY=now.getFullYear();
+  var curM=now.getMonth()+1;
+  if(yy<curY||(yy===curY&&mm<curM))return false;
+  return true;
+}
+
+function buildReceiptHtml(data){
+  return ''
+    +'<div class="receipt" id="printableReceipt">'
+      +'<div class="rec-head">'
+        +'<div><strong>КАССОВЫЙ / ЭЛЕКТРОННЫЙ ЧЕК</strong><small>Платформа добрых дел «Рядом»</small></div>'
+        +'<span class="rec-badge">ОПЛАЧЕНО</span>'
+      +'</div>'
+      +'<div class="rec-rows">'
+        +'<div class="rec-row"><span>Номер чека</span><b>'+esc(data.receiptNo)+'</b></div>'
+        +'<div class="rec-row"><span>Код авторизации / RRN</span><b>'+esc(data.authCode)+'</b></div>'
+        +'<div class="rec-row"><span>Дата и время</span><b>'+esc(data.dateStr)+'</b></div>'
+        +'<div class="rec-row"><span>Получатель</span><b>ОФ «Рядом» (Штаб: г. Алматы)</b></div>'
+        +'<div class="rec-row"><span>Назначение</span><b>'+esc(data.purpose)+'</b></div>'
+        +'<div class="rec-row"><span>Плательщик</span><b>'+esc(data.payer)+' ('+esc(data.city)+')</b></div>'
+        +'<div class="rec-row"><span>Способ оплаты</span><b>'+esc(data.brand)+' ···· '+esc(data.last4)+'</b></div>'
+        +'<div class="rec-row"><span>Держатель карты</span><b>'+esc(data.holder)+'</b></div>'
+        +'<div class="rec-row"><span>Email для чека</span><b>'+esc(data.recEmail)+'</b></div>'
+        +'<div class="rec-row"><span>Комиссия</span><b>0 ₸</b></div>'
+      +'</div>'
+      +'<div class="rec-total"><span>Итого к списанию</span><b>'+fmtNum(data.amount)+' ₸</b></div>'
+      +'<div class="rec-note">Документ сформирован в рамках имитации оплаты на сайте «Рядом». Реальное списание средств по карте не производилось.</div>'
+    +'</div>'
+    +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">'
+      +'<button type="button" class="btn sm ghost" id="dlReceiptBtn">'+svgIcon("i-dl")+'<span>Скачать чек (.txt)</span></button>'
+      +'<button type="button" class="btn sm ghost" id="printReceiptBtn">'+svgIcon("i-print")+'<span>Печать / PDF</span></button>'
+    +'</div>';
+}
+
+actForm.addEventListener("submit",function(e){
+  e.preventDefault();
+  clearActionErrors();
+  var ok=true;
+  var fn=actForm.afname.value.trim();
+  var ph=actForm.aphone.value.trim();
+  var ct=actForm.acity.value.trim();
+
+  if(fn.split(/\s+/).length<2)ok=markErr(actForm.afname,"afnameErr","Укажите фамилию и имя")&&ok;
+  else clearErr(actForm.afname,"afnameErr");
+
+  if(!/^\+?[\d\s()\-]{9,18}$/.test(ph))ok=markErr(actForm.aphone,"aphoneErr","Введите корректный номер телефона")&&ok;
+  else clearErr(actForm.aphone,"aphoneErr");
+
+  if(ct.length<2)ok=markErr(actForm.acity,"acityErr","Укажите город")&&ok;
+  else clearErr(actForm.acity,"acityErr");
+
+  var amt=0,rawCard="",expVal="",cvcVal="",holderVal="",recMailVal="";
+  if(actMode==="donate"){
+    amt=parseInt(payAmountEl.value,10);
+    if(!amt||amt<100)ok=markErr(payAmountEl,"payAmountErr","Минимальная сумма пожертвования — 100 ₸")&&ok;
+    else clearErr(payAmountEl,"payAmountErr");
+
+    rawCard=cardNumEl.value.replace(/\D/g,"");
+    if(rawCard.length<16||rawCard.length>19)ok=markErr(cardNumEl,"cardNumErr","Введите 16 цифр номера карты")&&ok;
+    else clearErr(cardNumEl,"cardNumErr");
+
+    expVal=cardExpEl.value.trim();
+    if(!validExpiry(expVal))ok=markErr(cardExpEl,"cardExpErr","Укажите действующий срок ММ/ГГ")&&ok;
+    else clearErr(cardExpEl,"cardExpErr");
+
+    cvcVal=cardCvcEl.value.trim();
+    if(!/^\d{3,4}$/.test(cvcVal))ok=markErr(cardCvcEl,"cardCvcErr","Введите 3 или 4 цифры CVC")&&ok;
+    else clearErr(cardCvcEl,"cardCvcErr");
+
+    holderVal=cardHolderEl.value.trim().toUpperCase();
+    if(holderVal.length<3)ok=markErr(cardHolderEl,"cardHolderErr","Укажите имя держателя карты")&&ok;
+    else clearErr(cardHolderEl,"cardHolderErr");
+
+    recMailVal=document.getElementById("recEmail").value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(recMailVal))ok=markErr(document.getElementById("recEmail"),"recEmailErr","Введите корректный email для чека")&&ok;
+    else clearErr(document.getElementById("recEmail"),"recEmailErr");
+  }
+
+  if(!ok){
+    var firstBad=actForm.querySelector("[aria-invalid]");
+    if(firstBad){firstBad.scrollIntoView({block:"center",behavior:"smooth"});firstBad.focus({preventScroll:true})}
+    return;
+  }
+
+  if(actMode==="donate"){
+    document.getElementById("actFormBox").style.display="none";
+    document.getElementById("payProc").classList.add("on");
+
+    setTimeout(function(){
+      var now=new Date();
+      var pad=function(n){return n<10?"0"+n:String(n)};
+      var dateStr=pad(now.getDate())+"."+pad(now.getMonth()+1)+"."+now.getFullYear()+" "+pad(now.getHours())+":"+pad(now.getMinutes())+":"+pad(now.getSeconds());
+      var receiptNo="RYD-"+now.getFullYear()+pad(now.getMonth()+1)+pad(now.getDate())+"-"+String(Math.floor(100000+Math.random()*900000));
+      var authCode="AUTH-"+String(Math.floor(100000+Math.random()*900000));
+      var last4=rawCard.slice(-4);
+      var brand=detectCardBrand(rawCard);
+      var purpose=actForm.item.value?actForm.item.value:"Общая благотворительная программа «Рядом»";
+
+      if(activeNeedIdx!==null&&NEEDS[activeNeedIdx]){
+        NEEDS[activeNeedIdx].raised+=amt;RY.save("needs",NEEDS);
+        renderNeeds();
+      }
+
+      var receiptData={
+        receiptNo:receiptNo,
+        authCode:authCode,
+        dateStr:dateStr,
+        purpose:purpose,
+        payer:fn,
+        city:ct,
+        brand:brand,
+        last4:last4,
+        holder:holderVal,
+        recEmail:recMailVal,
+        amount:amt
+      };
+
+      lastReceiptText=[
+        "==========================================",
+        "       ЭЛЕКТРОННЫЙ ЧЕК · ПЛАТФОРМА «РЯДОМ»",
+        "==========================================",
+        "Статус:           ОПЛАЧЕНО (ИМИТАЦИЯ)",
+        "Номер чека:       "+receiptNo,
+        "Код авторизации:  "+authCode,
+        "Дата и время:     "+dateStr,
+        "Получатель:       Платформа «Рядом» (г. Алматы)",
+        "Назначение:       "+purpose,
+        "Плательщик:       "+fn+" ("+ct+")",
+        "Карта:            "+brand+" **** "+last4,
+        "Держатель карты:  "+holderVal,
+        "Email чека:       "+recMailVal,
+        "Сумма оплаты:     "+fmtNum(amt)+" KZT",
+        "Комиссия:         0 KZT",
+        "ИТОГО К СПИСАНИЮ: "+fmtNum(amt)+" KZT",
+        "------------------------------------------",
+        "Реальное списание средств не производилось.",
+        "=========================================="
+      ].join("\n");
+
+      document.getElementById("payProc").classList.remove("on");
+      document.getElementById("actDoneTitle").textContent="Оплата прошла успешно!";
+      document.getElementById("actDoneDesc").textContent="Электронный чек сформирован и направлен на "+recMailVal+".";
+
+      var recBox=document.getElementById("receiptBox");
+      recBox.style.display="block";
+      recBox.innerHTML=buildReceiptHtml(receiptData);
+
+      document.getElementById("dlReceiptBtn").onclick=function(){
+        var blob=new Blob(["\uFEFF"+lastReceiptText],{type:"text/plain;charset=utf-8"});
+        var a=document.createElement("a");
+        a.href=URL.createObjectURL(blob);
+        a.download="Chek_"+receiptNo+".txt";
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);
+      };
+      document.getElementById("printReceiptBtn").onclick=function(){window.print()};
+
+      document.getElementById("actDone").style.display="block";
+    },850);
+    return;
+  }
+
+  if(actMode==="shift"&&activeEventId!==null){
+    var evObj=EVENTS.find(function(x){return x.id===activeEventId});
+    if(evObj&&evObj.spots>0){
+      evObj.spots-=1;RY.save("events",EVENTS);
+      renderEvents();
+    }
+  }
+
+  var to=actMode==="help"?OUR_MAIL_HELP:OUR_MAIL_VOL;
+  var shiftInfo=actForm.item.value||"";
+  var T={shift:"Запись на смену",firstaid:"Запись на обучение первой помощи",help:"Запрос на получение помощи"}[actMode];
+  var secs=[["Данные заявителя",[["ФИО",fn],["Телефон (WhatsApp)",ph],["Город",ct]]]];
+  if(shiftInfo)secs.push(["Событие / смена",[["Название",shiftInfo]]]);
+  var m=RY.mail({type:T,to:to,name:fn,subject:T,sections:secs,note:actForm.anote.value.trim()});
+  var url=m.url;
+  document.getElementById("actFallback").style.display="";
+  document.getElementById("actFallback").href=url;
+  window.open(url,"_blank","noopener,noreferrer");
+  document.getElementById("actDoneTitle").textContent=actMode==="shift"?"Запись на смену сформирована!":"Заявка сформирована в Gmail!";
+  document.getElementById("actDoneDesc").textContent="Нажмите «Отправить» в открывшемся окне Gmail, чтобы мы закрепили за вами место.";
+  document.getElementById("actFormBox").style.display="none";
+  document.getElementById("actDone").style.display="block";
+});
+
+var selectedFiles=[];
+var parentDocFile=null;
+var docsInput=document.getElementById("docsInput");
+var fileListEl=document.getElementById("fileList");
+var parentDocInput=document.getElementById("parentDocInput");
+var parentFileListEl=document.getElementById("parentFileList");
+var parentFileDrop=document.getElementById("parentFileDrop");
+var parentDocErr=document.getElementById("parentDocErr");
+
+function formatBytes(b){
+  if(b<1024)return b+" B";
+  if(b<1048576)return Math.round(b/1024)+" KB";
+  return (b/1048576).toFixed(1)+" MB";
+}
+function renderFiles(){
+  fileListEl.innerHTML="";
+  selectedFiles.forEach(function(file,idx){
+    var row=document.createElement("div");
+    row.className="file-item";
+    row.innerHTML='<span>'+svgIcon("i-doc")+'<span>'+esc(file.name)+' ('+formatBytes(file.size)+')</span></span><button type="button" data-rm="'+idx+'" aria-label="Удалить">×</button>';
+    fileListEl.appendChild(row);
+  });
+}
+function renderParentFile(){
+  parentFileListEl.innerHTML="";
+  if(parentDocFile){
+    var row=document.createElement("div");
+    row.className="file-item";
+    row.innerHTML='<span>'+svgIcon("i-check")+'<span>'+esc(parentDocFile.name)+' ('+formatBytes(parentDocFile.size)+')</span></span><button type="button" id="rmParentDoc" aria-label="Удалить">×</button>';
+    parentFileListEl.appendChild(row);
+    parentFileDrop.classList.remove("invalid");
+    parentDocErr.textContent="";
+  }
+}
+docsInput.addEventListener("change",function(){
+  Array.from(docsInput.files||[]).forEach(function(fl){
+    if(selectedFiles.length<10)selectedFiles.push(fl);
+  });
+  docsInput.value="";
+  renderFiles();
+});
+fileListEl.addEventListener("click",function(e){
+  var btn=e.target.closest("button[data-rm]");
+  if(btn){selectedFiles.splice(parseInt(btn.dataset.rm,10),1);renderFiles();}
+});
+parentDocInput.addEventListener("change",function(){
+  if(parentDocInput.files&&parentDocInput.files[0]){
+    parentDocFile=parentDocInput.files[0];
+    parentDocInput.value="";
+    renderParentFile();
+  }
+});
+parentFileListEl.addEventListener("click",function(e){
+  if(e.target.closest("#rmParentDoc")){parentDocFile=null;renderParentFile();}
+});
+
+var dlg=document.getElementById("dlg"),f=document.getElementById("f"),minor=document.getElementById("minor"),cat="";
+function reset(){
+  doneKid=null;selectedFiles=[];parentDocFile=null;
+  renderFiles();renderParentFile();
+  parentFileDrop.classList.remove("invalid");
+  f.reset();minor.classList.remove("on");
+  f.querySelectorAll(".err").forEach(function(s){s.textContent=""});
+  f.querySelectorAll("[aria-invalid]").forEach(function(x){x.removeAttribute("aria-invalid")});
+  document.getElementById("formBox").style.display="";
+  document.getElementById("done").style.display="none";
+  document.getElementById("attachReminder").style.display="none";
+}
+var info=document.getElementById("info");
+var curCat=null,doneKid=null;
+function setMt(){
+  if(curCat!==null){
+    document.getElementById("mt").textContent=L("Подать заявку")+": "+L(CATS[curCat][1]);
+    document.getElementById("targetMailBox").innerHTML="Получатель: <b>Координационный центр «Рядом» ("+OUR_MAIL_VOL+")</b>";
+  }
+}
+function setDone(){
+  if(doneKid===null)return;
+  document.getElementById("dt").textContent=L("Направления")+": "+q(L(CATS[curCat][1]))+" ("+OUR_MAIL_VOL+"). Нажмите «Отправить» в открывшейся вкладке Gmail.";
+  var rem=document.getElementById("attachReminder");
+  var allNames=[];
+  if(doneKid&&parentDocFile)allNames.push(parentDocFile.name+" (согласие родителя)");
+  selectedFiles.forEach(function(x){allNames.push(x.name)});
+  if(allNames.length>0){
+    rem.style.display="block";
+    rem.innerHTML="<b>Не забудьте прикрепить выбранные файлы в окне письма Gmail (значок скрепки внизу письма):</b><br>"+allNames.map(function(nm){return"• "+esc(nm)}).join("<br>");
+  }else{
+    rem.style.display="none";
+  }
+}
+function openForm(i){curCat=parseInt(i,10);cat=CATS[curCat][1];reset();var S=RY.session();if(S&&S.role==="user"){f.fio.value=S.name;f.mail.value=S.email;f.tel.value=S.phone||""}setMt();dlg.showModal();document.body.classList.add("lock")}
+function li(a){return a.map(function(t){return"<li>"+esc(t)+"</li>"}).join("")}
+var curInfo=null;
+function renderInfo(i){curInfo=i;var d=INFO[i],c=CATS[i];
+ info.innerHTML='<div class="mh"><div><h3>'+svgIcon(c[0])+"<span>"+esc(L(c[1]))+'</span></h3><small>Программа платформы «Рядом»</small></div><button class="x" type="button" data-close aria-label="Закрыть">\u00d7</button></div><div class="ib"><span class="chip">'+svgIcon("i-user")+'<span>'+esc(d.who)+"</span></span><p>"+esc(d.intro)+"</p><h4>"+L("Что нужно для начала")+"</h4><ul>"+li(d.need)+"</ul><h4>"+L("Как начать")+"</h4><ol>"+li(d.steps)+'</ol><p class="nb">Все заявки обрабатываются напрямую командой «Рядом» без посредников. Вы можете задать вопрос в WhatsApp или сразу отправить анкету через Gmail.</p><div style="display:grid;gap:10px"><button class="btn full" type="button" data-apply="'+i+'">'+svgIcon("i-mail")+'<span>'+L("Подать заявку через Gmail")+'</span></button><a class="btn ghost full" href="https://wa.me/'+OUR_WA+'?text='+encodeURIComponent("Здравствуйте! Хочу узнать подробнее про направление «"+c[1]+"».")+'" target="_blank" rel="noopener noreferrer">'+svgIcon("i-chat")+'<span>Задать вопрос в WhatsApp</span></a></div></div>'}
+function readMore(i){renderInfo(i);info.showModal();info.scrollTop=0;document.body.classList.add("lock")}
+cards.addEventListener("click",function(e){
+ var r=e.target.closest("button[data-r]");if(r){readMore(r.dataset.r);return}
+ var b=e.target.closest("button[data-i]");if(b)openForm(b.dataset.i);
+});
+info.addEventListener("click",function(e){
+ if(e.target===info||e.target.closest("[data-close]")){info.close();return}
+ var p=e.target.closest("[data-apply]");if(p){info.close();openForm(p.dataset.apply)}
+});
+function unlock(){if(!dlg.open&&!info.open&&!pol.open&&!notifDlg.open&&!actionDlg.open)document.body.classList.remove("lock")}
+var pol=document.getElementById("policy");
+info.addEventListener("close",unlock);
+pol.addEventListener("close",unlock);
+pol.addEventListener("click",function(e){if(e.target===pol||e.target.closest("[data-close2]"))pol.close()});
+document.getElementById("polBtn").onclick=function(){pol.showModal();document.body.classList.add("lock")};
+function closeDlg(){dlg.close()}
+dlg.addEventListener("close",unlock);
+document.getElementById("cl").onclick=closeDlg;document.getElementById("cl2").onclick=closeDlg;
+dlg.addEventListener("click",function(e){if(e.target===dlg)closeDlg()});
+["inn","ginn"].forEach(function(n){f[n].addEventListener("input",function(){f[n].value=f[n].value.replace(/\D/g,"").slice(0,12)})});
+f.age.addEventListener("input",function(){var a=parseInt(f.age.value,10);minor.classList.toggle("on",a>0&&a<18)});
+
+function bad(el,m){var s=el.closest("label").querySelector(".err");s.textContent=m;el.setAttribute("aria-invalid","true");return false}
+function good(el){var s=el.closest("label").querySelector(".err");s.textContent="";el.removeAttribute("aria-invalid")}
+function check(el,ok,m){if(ok){good(el);return true}return bad(el,m)}
+
+f.addEventListener("submit",function(e){
+ e.preventDefault();var ok=true,v=function(x){return x.value.trim()};
+ var inn=function(s){return /^(\d{10}|\d{12})$/.test(s)},tel=function(s){return /^\+?[\d\s()\-]{9,18}$/.test(s)},mail=function(s){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s)},fio=function(x){return v(x).split(/\s+/).length>=2};
+ var a=parseInt(f.age.value,10),kid=a>0&&a<18;
+ ok=check(f.fio,fio(f.fio),"Укажите фамилию и имя")&ok;
+ ok=check(f.inn,inn(v(f.inn)),"ИНН — 10 или 12 цифр")&ok;
+ ok=check(f.tel,tel(v(f.tel)),"Введите корректный номер")&ok;
+ ok=check(f.age,a>=6&&a<=100,"Укажите возраст от 6 до 100")&ok;
+ ok=check(f.mail,mail(v(f.mail)),"Введите корректную почту")&ok;
+ ok=check(f.country,v(f.country).length>1,"Укажите страну")&ok;
+ ok=check(f.city,v(f.city).length>1,"Укажите город")&ok;
+ if(kid){
+  ok=check(f.gfio,fio(f.gfio),"Укажите ФИО родителя")&ok;
+  ok=check(f.ginn,inn(v(f.ginn)),"ИНН — 10 или 12 цифр")&ok;
+  ok=check(f.gtel,tel(v(f.gtel)),"Введите корректный номер")&ok;
+  ok=check(f.gmail,mail(v(f.gmail)),"Введите корректную почту")&ok;
+  if(!parentDocFile){
+    parentDocErr.textContent="Прикрепите документ с согласием родителя";
+    parentFileDrop.classList.add("invalid");
+    ok=false;
+  }else{
+    parentDocErr.textContent="";
+    parentFileDrop.classList.remove("invalid");
+  }
+  ok=check(f.gok,f.gok.checked,"Нужно подтвердить согласие и ответственность родителя")&ok;
+ }
+ ok=check(f.ok,f.ok.checked,"Необходимо согласие")&ok;
+ if(!ok){
+   var bad1=f.querySelector("[aria-invalid], .file-box.invalid");
+   if(bad1){bad1.scrollIntoView({block:"center",behavior:"smooth"});if(bad1.focus)bad1.focus({preventScroll:true})}
+   return;
+ }
+
+ var dirName=CATS[curCat][1];
+ var secs=[["Данные заявителя",[["ФИО",v(f.fio)],["ИИН / ИНН",v(f.inn)],["Телефон",v(f.tel)],["Возраст",String(a)],["Email",v(f.mail)],["Страна, город",v(f.country)+", "+v(f.city)]]],["Направление",[["Выбрано",dirName]]]];
+ if(kid)secs.push(["Родитель / законный представитель",[["ФИО",v(f.gfio)],["ИИН / ИНН",v(f.ginn)],["Телефон",v(f.gtel)],["Email",v(f.gmail)],["Документ согласия",parentDocFile.name],["Статус","Письменное согласие получено, ответственность родителя подтверждена"]]]);
+ if(selectedFiles.length)secs.push(["Вложения (прикрепите вручную)",selectedFiles.map(function(fl,k){return[String(k+1),fl.name]})]);
+ var m=RY.mail({type:"Заявка волонтёра",to:OUR_MAIL_VOL,name:v(f.fio),subject:"Заявка волонтёра: "+dirName,sections:secs,note:"Согласие на обработку персональных данных подтверждено."});
+ var url=m.url;
+ document.getElementById("gmailFallback").href=url;
+ window.open(url,"_blank","noopener,noreferrer");
+
+ doneKid=kid;setDone();
+ document.getElementById("formBox").style.display="none";document.getElementById("done").style.display="block";
+});
+
+var aiWin=document.getElementById("aiWin");
+var aiBody=document.getElementById("aiBody");
+var aiChips=document.getElementById("aiChips");
+var aiInput=document.getElementById("aiInput");
+
+var AI_QUICK=[
+  "Когда ближайшие смены и субботники?",
+  "Что взять с собой новичку?",
+  "Если я вложу крупную сумму, куда она уйдёт?",
+  "На что сейчас собирают деньги?",
+  "Мне нет 18 лет, можно помогать?",
+  "Где находятся ваши филиалы?"
+];
+
+function addAiMsg(text,who,action){
+  var d=document.createElement("div");
+  d.className="ai-msg "+who;
+  d.innerHTML=esc(text).replace(/\n/g,"<br>");
+  if(action){
+    var b=document.createElement("button");
+    b.type="button";
+    b.className="ai-nav-btn";
+    b.textContent=action.label;
+    b.onclick=function(){
+      if(action.href){
+        aiWin.classList.remove("open");
+        location.hash=action.href;
+      }else if(action.fn){
+        aiWin.classList.remove("open");
+        action.fn();
+      }
+    };
+    d.appendChild(document.createElement("br"));
+    d.appendChild(b);
+  }
+  aiBody.appendChild(d);
+  aiBody.scrollTop=aiBody.scrollHeight;
+}
+
+function getAiReply(qText){
+  var s=qText.toLowerCase();
+
+  if(/(смен|событ|субботник|расписан|календар|когда выезд|мест)/.test(s)){
+    return {
+      text:"У нас открыта запись на ближайшие смены в Алматы, Астане, Шымкенте и Караганде — например, субботник в парке, фасовка продуктовых наборов, практикум первой помощи и помощь приюту. На карточке видна дата, город и число свободных мест.",
+      action:{label:"Открыть календарь смен →",href:"#events"}
+    };
+  }
+  if(/(чек-лист|новичок|первый выезд|взять с собой|правил.*безопасн|координатор)/.test(s)){
+    return {
+      text:"Перед первым выездом удобно пройти наш чек-лист новичка: взять удобную одежду, воду, документы (или согласие родителя до 18 лет) и сверяться с правилами безопасности и контактами координатора.",
+      action:{label:"Открыть чек-лист новичка →",href:"#checklist"}
+    };
+  }
+  if(/(крупн|больш|миллион|много денег|куда уйд|куда ид|пожертвован|влож)/.test(s)){
+    return {
+      text:"Если вы вложите крупную сумму, она не растворится в воздухе — мы распределяем средства по 4 конкретным программам с отчётностью:\n1. Обучение людей с инвалидностью работе с гаджетами и ориентированию в пространстве.\n2. Продуктовые наборы для семей и пожилых в трудной ситуации.\n3. Подготовка людей навыкам первой помощи.\n4. Экология и уборка территорий от мусора.\n\nТакже крупный вклад может сразу закрыть несколько сборов на конкретные вещи (корм, лежанки, аптечки).",
+      action:{label:"Открыть «Куда идут пожертвования» →",href:"#donations"}
+    };
+  }
+  if(/(вещ|лежанк|корм|сбор|сколько нужно|сколько собра)/.test(s)){
+    return {
+      text:"Сейчас у нас открыты 5 точечных сборов: на тёплую лежанку и корм для приюта, продуктовый набор для семьи, учебную аптечку и инвентарь для уборки парка. Там видна точная шкала, сколько уже собрано и сколько осталось.",
+      action:{label:"Перейти к сборам на вещи →",href:"#needs"}
+    };
+  }
+  if(/(18|лет|ребен|ребён|школьник|родител|согласи|малолет|подрост)/.test(s)){
+    return {
+      text:"Да, помогать до 18 лет можно! Но по правилам безопасности родитель или законный представитель должен скачать шаблон, подписать его и прикрепить скан/фото к заявке. На родителе лежит полная ответственность за безопасность ребёнка.",
+      action:{label:"Перейти в раздел «Несовершеннолетним» →",href:"#under18"}
+    };
+  }
+  if(/(перв.*помощ|обуч|курс|спасат)/.test(s)){
+    return {
+      text:"Отличное решение! У нас проходят практические курсы первой помощи во всех филиалах. Записаться можно прямо сейчас через форму — заявка уйдёт в наш учебный центр.",
+      action:{label:"Записаться на обучение первой помощи →",fn:function(){openActionModal("firstaid")}}
+    };
+  }
+  if(/(получ.*помощ|нужна помощ|помогите|трудн.*ситуац)/.test(s)){
+    return {
+      text:"Если вам или вашим близким нужна продуктовая, бытовая или консультационная помощь — оставьте обращение в нашей службе адресной поддержки. Мы свяжемся с вами.",
+      action:{label:"Оставить заявку на помощь →",fn:function(){openActionModal("help")}}
+    };
+  }
+  if(/(филиал|карт|адрес|город|алматы|астана|шымкент|караганда|где вы)/.test(s)){
+    return {
+      text:"У платформы «Рядом» 4 штаба: в Алматы (пр. Абая, 44), Астане, Шымкенте и Караганде. На карте можно переключить город и сразу написать в WhatsApp филиала.",
+      action:{label:"Посмотреть карту филиалов →",href:"#branches"}
+    };
+  }
+  if(/(уведомлен|сообществ|подпис|новост)/.test(s)){
+    return {
+      text:"В нашем сообществе мы публикуем срочные сборы, даты субботников и наборы на курсы. Можно подписаться через WhatsApp или Email.",
+      action:{label:"Перейти к сообществу и уведомлениям →",href:"#community"}
+    };
+  }
+  if(/(все кнопки|глуп|смысл жизни|робот|кто ты|привет|как дела|скучно|котик|пицц)/.test(s)){
+    return {
+      text:"Если нажать все кнопки подряд, мир станет чуть добрее, а в браузере откроется пара окон. Я ИИ-помощник «Рядом»: отвечаю даже на самые необычные вопросы, но лучше всего умею направлять туда, где нужна реальная помощь. С чего начнём?",
+      action:{label:"Выбрать направление помощи →",href:"#help"}
+    };
+  }
+  return {
+    text:"Понял вас! На платформе «Рядом» вы можете выбрать направление волонтёрства, записаться на ближайшую смену, пройти чек-лист новичка, поддержать сбор или обратиться за помощью. Что вам сейчас актуальнее?",
+    action:{label:"Перейти к направлениям →",href:"#help"}
+  };
+}
+
+AI_QUICK.forEach(function(qStr){
+  var c=document.createElement("button");
+  c.type="button";
+  c.className="ai-chip";
+  c.textContent=qStr;
+  c.onclick=function(){
+    addAiMsg(qStr,"user");
+    var rep=getAiReply(qStr);
+    setTimeout(function(){addAiMsg(rep.text,"bot",rep.action)},220);
+  };
+  aiChips.appendChild(c);
+});
+
+addAiMsg("Привет! Я ИИ-помощник «Рядом».\nПодскажу ближайшие смены, помогу подготовиться по чек-листу новичка, расскажу про пожертвования или филиалы.","bot");
+
+document.getElementById("aiFab").onclick=function(){aiWin.classList.toggle("open");if(aiWin.classList.contains("open"))aiInput.focus()};
+document.getElementById("aiClose").onclick=function(){aiWin.classList.remove("open")};
+document.getElementById("aiForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var val=aiInput.value.trim();
+  if(!val)return;
+  aiInput.value="";
+  addAiMsg(val,"user");
+  var rep=getAiReply(val);
+  setTimeout(function(){addAiMsg(rep.text,"bot",rep.action)},220);
+});
+
+var fd=document.getElementById("fdirs");
+function renderFooter(){fd.innerHTML=CATS.map(function(c,i){return'<li><a href="#help" data-d="'+i+'">'+esc(L(c[1]))+"</a></li>"}).join("")}
+fd.addEventListener("click",function(e){var a=e.target.closest("[data-d]");if(a){e.preventDefault();readMore(a.dataset.d)}});
+
+var sel=document.getElementById("lang"),ATTR=["placeholder","aria-label","alt"];
+function tr(){
+ var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null),n,a=[];
+ while(n=w.nextNode()){if(n.nodeValue.trim()&&!n.parentNode.closest("script,style,[data-dyn],#aiBody"))a.push(n)}
+ a.forEach(function(n){if(n.__ru===undefined)n.__ru=n.nodeValue;var k=n.__ru.trim();n.nodeValue=n.__ru.replace(k,function(){return L(k)})});
+ document.querySelectorAll("[placeholder],[aria-label],[alt]").forEach(function(el){if(el.closest("[data-dyn]"))return;ATTR.forEach(function(at){if(el.hasAttribute(at)){if(el["__"+at]===undefined)el["__"+at]=el.getAttribute(at);el.setAttribute(at,L(el["__"+at]))}})})}
+
+function applyLang(){
+  document.documentElement.lang=lang;
+  tr();
+  document.title=L("Рядом — волонтёрство и помощь");
+  renderCards();
+  renderEvents();
+  renderDonations();
+  renderNeeds();
+  renderBranches();
+  renderFooter();
+  setMt();
+  setDone();
+  if(info.open&&curInfo!==null)renderInfo(curInfo);
+  sel.value=lang;
+  try{localStorage.setItem("lang",lang)}catch(e){}
+}
+sel.onchange=function(){lang=sel.value;applyLang()};
+applyLang();
+(function(){var s=RY.session(),a=document.getElementById("authLink");if(!s)return;
+ if(s.role==="admin"){a.textContent="Админ-панель";a.href="admin.html"}
+ else{a.textContent=s.name.split(" ")[0]+" · Выйти";a.href="#";a.onclick=function(e){e.preventDefault();RY.logout();location.reload()}}})();
+</script>
+</body>
+</html>
